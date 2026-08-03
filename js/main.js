@@ -87,12 +87,35 @@
     start();
   }
 
-  /* Reel mute toggle (visual state only until real video is wired in) */
-  document.querySelectorAll(".reel-mute").forEach((btn) => {
+  /* Reel mute toggle */
+  document.querySelectorAll(".reel-card").forEach((card) => {
+    const btn = card.querySelector(".reel-mute");
+    const video = card.querySelector(".reel-video");
+    if (!btn) return;
     btn.addEventListener("click", () => {
       const willUnmute = btn.getAttribute("aria-pressed") !== "true";
       btn.setAttribute("aria-pressed", String(willUnmute));
       btn.setAttribute("aria-label", willUnmute ? "Mute" : "Unmute");
+      if (video) video.muted = !willUnmute;
     });
   });
+
+  /* Reel video autoplay-in-view (muted, like a reel/short feed) */
+  const reelVideos = document.querySelectorAll(".reel-video");
+  if ("IntersectionObserver" in window && reelVideos.length) {
+    const vio = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target;
+          if (entry.isIntersecting) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.6 }
+    );
+    reelVideos.forEach((video) => vio.observe(video));
+  }
 })();
