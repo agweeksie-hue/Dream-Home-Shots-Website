@@ -342,7 +342,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   overflow: hidden;
   background: linear-gradient(155deg, var(--navy-800), var(--navy-900) 60%, #05090f);
   isolation: isolate;
-  transition: transform 300ms var(--ease);
+  transition: transform 300ms ease-in;
 }
 .reel-card:hover { transform: scale(1.04); }
 .reel-media {
