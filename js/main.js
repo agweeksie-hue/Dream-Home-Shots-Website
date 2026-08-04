@@ -118,49 +118,4 @@
     );
     reelVideos.forEach((video) => vio.observe(video));
   }
-
-  /* Reel expand-to-lightbox */
-  const lightbox = document.getElementById("reelLightbox");
-  const lightboxVideo = document.getElementById("reelLightboxVideo");
-  const lightboxClose = document.getElementById("reelLightboxClose");
-  if (lightbox && lightboxVideo && lightboxClose) {
-    let lastTrigger = null;
-    let lastCardVideo = null;
-
-    const closeLightbox = () => {
-      lightbox.classList.remove("is-open");
-      lightboxVideo.pause();
-      lightboxVideo.removeAttribute("src");
-      lightboxVideo.load();
-      window.setTimeout(() => { lightbox.hidden = true; }, 220);
-      if (lastCardVideo) lastCardVideo.play().catch(() => {});
-      if (lastTrigger) lastTrigger.focus();
-    };
-
-    document.querySelectorAll(".reel-expand").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const card = btn.closest(".reel-card");
-        const cardVideo = card && card.querySelector(".reel-video");
-        if (!cardVideo) return;
-        lastTrigger = btn;
-        lastCardVideo = cardVideo;
-        cardVideo.pause();
-        lightboxVideo.src = cardVideo.currentSrc;
-        lightbox.hidden = false;
-        requestAnimationFrame(() => lightbox.classList.add("is-open"));
-        lightboxVideo.currentTime = 0;
-        lightboxVideo.muted = false;
-        lightboxVideo.play().catch(() => {});
-        lightboxClose.focus();
-      });
-    });
-
-    lightboxClose.addEventListener("click", closeLightbox);
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
-    });
-  }
 })();
