@@ -87,11 +87,11 @@
     start();
   }
 
-  /* Reel mute toggle (native <video> cards) */
+  /* Reel mute toggle */
   document.querySelectorAll(".reel-card").forEach((card) => {
     const btn = card.querySelector(".reel-mute");
     const video = card.querySelector(".reel-video");
-    if (!btn || btn.dataset.player === "vimeo") return;
+    if (!btn) return;
     btn.addEventListener("click", () => {
       const willUnmute = btn.getAttribute("aria-pressed") !== "true";
       btn.setAttribute("aria-pressed", String(willUnmute));
@@ -99,39 +99,6 @@
       if (video) video.muted = !willUnmute;
     });
   });
-
-  /* Vimeo reel card — background mode strips Vimeo's own chrome (title/
-     byline/controls) so it matches the plain <video> reel cards; driven
-     manually here to match their muted/autoplay-in-view/tap-to-unmute behavior. */
-  const vimeoIframe = document.getElementById("vimeoReel");
-  if (vimeoIframe && window.Vimeo) {
-    const vimeoPlayer = new Vimeo.Player(vimeoIframe);
-    vimeoPlayer.setMuted(true).catch(() => {});
-    vimeoPlayer.pause().catch(() => {});
-
-    const vimeoBtn = document.querySelector('.reel-mute[data-player="vimeo"]');
-    if (vimeoBtn) {
-      vimeoBtn.addEventListener("click", () => {
-        const willUnmute = vimeoBtn.getAttribute("aria-pressed") !== "true";
-        vimeoBtn.setAttribute("aria-pressed", String(willUnmute));
-        vimeoBtn.setAttribute("aria-label", willUnmute ? "Mute" : "Unmute");
-        vimeoPlayer.setMuted(!willUnmute).catch(() => {});
-      });
-    }
-
-    if ("IntersectionObserver" in window) {
-      const vimeoVio = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) vimeoPlayer.play().catch(() => {});
-            else vimeoPlayer.pause().catch(() => {});
-          });
-        },
-        { threshold: 0.6 }
-      );
-      vimeoVio.observe(vimeoIframe);
-    }
-  }
 
   /* Reel video autoplay-in-view (muted, like a reel/short feed) */
   const reelVideos = document.querySelectorAll(".reel-video");

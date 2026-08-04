@@ -94,20 +94,19 @@
       </article>
       <article class="reel-card reveal">
         <div class="reel-media">
-          <iframe
-            class="reel-iframe"
-            id="vimeoReel"
-            src="https://player.vimeo.com/video/1151439105?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;background=1"
-            frameborder="0"
-            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            title="Dream Home Shots Premium"></iframe>
+          <video
+            class="reel-video"
+            poster="assets/images/reel-2-jordan-testimonial-poster.jpg"
+            muted loop playsinline preload="metadata" aria-hidden="true">
+            <source src="assets/video/reel-2-jordan-testimonial.webm" type="video/webm">
+            <source src="assets/video/reel-2-jordan-testimonial.mp4" type="video/mp4">
+          </video>
         </div>
-        <button class="reel-mute" aria-label="Unmute" aria-pressed="false" data-player="vimeo">
+        <button class="reel-mute" aria-label="Unmute" aria-pressed="false">
           <svg class="icon-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M17 9l4 4m0-4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           <svg class="icon-unmuted" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         </button>
-        <span class="reel-caption">Dream Home Shots Premium</span>
+        <span class="reel-caption">Jordan &middot; Client Testimonial</span>
       </article>
       <article class="reel-card reveal">
         <div class="reel-media"></div>
@@ -314,8 +313,6 @@
   </div>
 </footer>
 
-<!-- Vimeo Player API — required once for the embedded reel in Featured Reels. Reuse this single tag if more Vimeo embeds are added. Must load before main.js. -->
-<script src="https://player.vimeo.com/api/player.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
