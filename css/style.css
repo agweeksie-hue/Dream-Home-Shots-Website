@@ -459,9 +459,6 @@ ul { list-style: none; margin: 0; padding: 0; }
   width: max-content;
   animation: trusted-scroll 60s linear infinite;
 }
-.trusted-viewport:hover .trusted-track {
-  animation-play-state: paused;
-}
 .trusted-row {
   display: flex;
   flex-shrink: 0;
