@@ -457,7 +457,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .trusted-track {
   display: flex;
   width: max-content;
-  animation: trusted-scroll 36s linear infinite;
+  animation: trusted-scroll 60s linear infinite;
 }
 .trusted-viewport:hover .trusted-track {
   animation-play-state: paused;
@@ -476,11 +476,6 @@ ul { list-style: none; margin: 0; padding: 0; }
   object-fit: contain;
   filter: grayscale(100%);
   opacity: 0.5;
-  transition: opacity 200ms var(--ease), filter 200ms var(--ease);
-}
-.logo-slot:hover {
-  filter: grayscale(0%);
-  opacity: 1;
 }
 @keyframes trusted-scroll {
   from { transform: translateX(0); }
