@@ -155,6 +155,13 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 .btn-solid:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
 
+.btn-outline-light {
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: var(--white);
+  background: transparent;
+}
+.btn-outline-light:hover { background: var(--white); color: var(--navy-900); border-color: var(--white); }
+
 /* ============================================================
    Header
    ============================================================ */
@@ -421,6 +428,56 @@ ul { list-style: none; margin: 0; padding: 0; }
   .work-slide { grid-template-columns: 1fr; min-height: 0; }
   .work-media { aspect-ratio: 4 / 3; }
   .work-dots { position: static; padding: var(--space-2) var(--space-4); }
+}
+
+/* ============================================================
+   Feature grid
+   ============================================================ */
+.feature-grid-inner {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+.feature-tile {
+  position: relative;
+  aspect-ratio: 6 / 5;
+  padding: var(--space-5) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.feature-tile h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  margin-bottom: 0.5rem;
+}
+.feature-tile p { font-size: 0.95rem; max-width: 24rem; margin-bottom: var(--space-3); }
+.feature-tile-actions { display: flex; gap: var(--space-1); }
+
+.feature-tile--light { color: var(--ink); }
+.feature-tile--light p { color: var(--ink-soft); }
+.feature-tile--dark { color: var(--white); }
+.feature-tile--dark p { color: rgba(255, 255, 255, 0.78); }
+
+.feature-tile--photo {
+  background: linear-gradient(160deg, var(--blue-50) 0%, var(--blue-100) 55%, var(--blue-200) 100%);
+}
+.feature-tile--video {
+  background: linear-gradient(160deg, var(--navy-800) 0%, var(--navy-900) 55%, #05090f 100%);
+}
+.feature-tile--aerial {
+  background: linear-gradient(150deg, var(--gray-50) 0%, var(--blue-100) 60%, var(--blue-200) 100%);
+}
+.feature-tile--twilight {
+  background:
+    radial-gradient(circle at 75% 25%, rgba(124, 153, 191, 0.35), transparent 55%),
+    linear-gradient(160deg, var(--navy-900) 0%, var(--navy-700) 65%, var(--navy-900) 100%);
+}
+
+@media (max-width: 860px) {
+  .feature-grid-inner { grid-template-columns: 1fr; }
+  .feature-tile { aspect-ratio: auto; padding: var(--space-4) var(--space-3); }
 }
 
 /* ============================================================
