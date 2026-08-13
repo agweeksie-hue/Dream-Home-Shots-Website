@@ -299,6 +299,7 @@
     <form class="contact-form reveal" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value="8fa80a8d-b22c-41ed-88cb-47e44da17f91">
       <input type="hidden" name="subject" value="New inquiry from Dream Home Shots website">
+      <input type="hidden" name="from_name" value="Dream Home Shots Website">
       <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off">
       <div class="form-row">
         <label>
@@ -322,11 +323,11 @@
       </div>
       <label>
         <span>Property address / listing</span>
-        <input type="text" name="Listing" required>
+        <input type="text" name="Property Address / Listing" required>
       </label>
       <label>
         <span>What do you need shot?</span>
-        <textarea name="Message" rows="4" required></textarea>
+        <textarea name="What They Need Shot" rows="4" required></textarea>
       </label>
       <button type="submit" class="btn btn-solid">Send Inquiry</button>
       <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
