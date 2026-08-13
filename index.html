@@ -297,7 +297,10 @@
     <h2 class="section-title center reveal" id="cta-heading">Ready to make your next listing the one everyone shares?</h2>
     <p class="cta-sub reveal">Tell us about the property and we'll get back to you with availability and pricing.</p>
 
-    <form class="contact-form reveal" action="mailto:dreamhomeshotsofficial@gmail.com" method="post" enctype="text/plain">
+    <form class="contact-form reveal" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="8fa80a8d-b22c-41ed-88cb-47e44da17f91">
+      <input type="hidden" name="subject" value="New inquiry from Dream Home Shots website">
+      <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off">
       <div class="form-row">
         <label>
           <span>Name</span>
@@ -317,6 +320,7 @@
         <textarea name="Message" rows="4" required></textarea>
       </label>
       <button type="submit" class="btn btn-solid">Send Inquiry</button>
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
     </form>
 
     <p class="cta-direct reveal">

@@ -118,4 +118,40 @@
     );
     reelVideos.forEach((video) => vio.observe(video));
   }
+
+  /* Contact form: submit via Web3Forms without leaving the page */
+  const contactForm = document.getElementById("contactForm");
+  const formStatus = document.getElementById("formStatus");
+  if (contactForm && formStatus) {
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      formStatus.textContent = "Sending...";
+      formStatus.classList.remove("is-error", "is-success");
+
+      try {
+        const res = await fetch(contactForm.action, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(contactForm),
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          formStatus.textContent = "Thanks! Your inquiry has been sent — we'll be in touch soon.";
+          formStatus.classList.add("is-success");
+          contactForm.reset();
+        } else {
+          throw new Error(data.message || "Submission failed");
+        }
+      } catch (err) {
+        formStatus.textContent = "Something went wrong sending your message. Please email us directly at dreamhomeshotsofficial@gmail.com.";
+        formStatus.classList.add("is-error");
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  }
 })();
