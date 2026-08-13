@@ -1,8 +1,10 @@
 name: Update Google review count
 
 on:
-  schedule:
-    - cron: "0 13 * * *" # daily at 9am ET / 13:00 UTC
+  # Paused: couldn't get a working Google Place ID for this listing yet.
+  # Re-enable the schedule below once GOOGLE_PLACE_ID is confirmed valid.
+  # schedule:
+  #   - cron: "0 13 * * *" # daily at 9am ET / 13:00 UTC
   workflow_dispatch: {}
 
 permissions:
