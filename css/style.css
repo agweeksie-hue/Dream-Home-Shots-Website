@@ -459,9 +459,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 .feature-tile p { font-size: 0.95rem; max-width: 24rem; margin-bottom: var(--space-3); }
 .feature-tile-actions { display: flex; gap: var(--space-1); }
 .feature-tile-image {
-  width: clamp(140px, 20vw, 200px);
+  width: clamp(190px, 28vw, 270px);
   height: auto;
-  margin-top: var(--space-4);
+  margin-top: var(--space-3);
   object-fit: contain;
 }
 
