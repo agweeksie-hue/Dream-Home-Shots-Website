@@ -448,6 +448,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   flex-direction: column;
   align-items: center;
   text-align: center;
+  overflow: hidden;
 }
 .feature-tile h3 {
   font-family: var(--font-display);
@@ -457,6 +458,12 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 .feature-tile p { font-size: 0.95rem; max-width: 24rem; margin-bottom: var(--space-3); }
 .feature-tile-actions { display: flex; gap: var(--space-1); }
+.feature-tile-image {
+  width: clamp(140px, 20vw, 200px);
+  height: auto;
+  margin-top: var(--space-4);
+  object-fit: contain;
+}
 
 .feature-tile--light { color: var(--ink); }
 .feature-tile--light p { color: var(--ink-soft); }
