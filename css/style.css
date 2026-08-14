@@ -466,6 +466,15 @@ ul { list-style: none; margin: 0; padding: 0; }
   margin-top: var(--space-3);
   object-fit: contain;
 }
+.feature-tile-video {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 440px;
+  margin-top: var(--space-3);
+  object-fit: contain;
+  border-radius: 10px;
+}
 
 .feature-tile--light { color: var(--ink); }
 .feature-tile--light p { color: var(--ink-soft); }

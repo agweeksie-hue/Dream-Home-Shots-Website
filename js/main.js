@@ -101,7 +101,7 @@
   });
 
   /* Reel video autoplay-in-view (muted, like a reel/short feed) */
-  const reelVideos = document.querySelectorAll(".reel-video");
+  const reelVideos = document.querySelectorAll(".reel-video, .feature-tile-video");
   if ("IntersectionObserver" in window && reelVideos.length) {
     const vio = new IntersectionObserver(
       (entries) => {
