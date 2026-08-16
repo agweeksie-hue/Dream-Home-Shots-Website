@@ -495,10 +495,21 @@ ul { list-style: none; margin: 0; padding: 0; }
     radial-gradient(circle at 75% 25%, rgba(124, 153, 191, 0.35), transparent 55%),
     linear-gradient(160deg, var(--navy-900) 0%, var(--navy-700) 65%, var(--navy-900) 100%);
 }
+.feature-tile--branding {
+  background:
+    radial-gradient(circle at 30% 120%, rgba(124, 153, 191, 0.4), transparent 60%),
+    linear-gradient(100deg, var(--navy-900) 0%, var(--navy-700) 55%, var(--blue-600) 130%);
+}
+
+.feature-tile--wide {
+  grid-column: 1 / -1;
+  aspect-ratio: 21 / 6;
+}
 
 @media (max-width: 860px) {
   .feature-grid-inner { grid-template-columns: 1fr; }
   .feature-tile { aspect-ratio: auto; padding: var(--space-4) var(--space-3); }
+  .feature-tile--wide { aspect-ratio: auto; }
 }
 
 /* ============================================================
