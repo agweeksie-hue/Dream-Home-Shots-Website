@@ -318,6 +318,36 @@ ul { list-style: none; margin: 0; padding: 0; }
   font-size: 1.05rem;
   max-width: 30rem;
 }
+.statement-services {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4) var(--space-3);
+  margin-top: var(--space-2);
+}
+.statement-service {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  width: 6.5rem;
+}
+.statement-service-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--accent-tint);
+  color: var(--accent-strong);
+}
+.statement-service span:last-child {
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
 
 /* ============================================================
    Featured Reels
