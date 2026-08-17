@@ -503,7 +503,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 .feature-tile--wide {
   grid-column: 1 / -1;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 2 / 1;
 }
 
 @media (max-width: 860px) {
