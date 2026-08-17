@@ -87,7 +87,7 @@
     start();
   }
 
-  /* Reel mute toggle */
+  /* Reel mute toggle + click-to-play/pause */
   document.querySelectorAll(".reel-card").forEach((card) => {
     const btn = card.querySelector(".reel-mute");
     const video = card.querySelector(".reel-video");
@@ -98,25 +98,51 @@
       btn.setAttribute("aria-label", willUnmute ? "Mute" : "Unmute");
       if (video) video.muted = !willUnmute;
     });
+
+    if (video) {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest(".reel-mute")) return;
+        if (video.paused) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      });
+      video.addEventListener("play", () => card.classList.add("is-playing"));
+      video.addEventListener("pause", () => card.classList.remove("is-playing"));
+    }
   });
 
-  /* Reel video autoplay-in-view (muted, like a reel/short feed) */
-  const reelVideos = document.querySelectorAll(".reel-video, .feature-tile-video");
+  /* Reel videos: pause when scrolled out of view (no autoplay on enter) */
+  const reelVideos = document.querySelectorAll(".reel-video");
   if ("IntersectionObserver" in window && reelVideos.length) {
-    const vio = new IntersectionObserver(
+    const reelPauseObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          const video = entry.target;
+          if (!entry.isIntersecting) entry.target.pause();
+        });
+      },
+      { threshold: 0.6 }
+    );
+    reelVideos.forEach((video) => reelPauseObserver.observe(video));
+  }
+
+  /* Feature tile videos: autoplay-in-view (muted, decorative loop) */
+  const featureVideos = document.querySelectorAll(".feature-tile-video");
+  if ("IntersectionObserver" in window && featureVideos.length) {
+    const featureVideoObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            video.play().catch(() => {});
+            entry.target.play().catch(() => {});
           } else {
-            video.pause();
+            entry.target.pause();
           }
         });
       },
       { threshold: 0.6 }
     );
-    reelVideos.forEach((video) => vio.observe(video));
+    featureVideos.forEach((video) => featureVideoObserver.observe(video));
   }
 
   /* Contact form: submit via Web3Forms without leaving the page */
