@@ -51,42 +51,6 @@
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
 
-  /* Selected work slider */
-  const slider = document.getElementById("workSlider");
-  if (slider) {
-    const slides = Array.from(slider.querySelectorAll(".work-slide"));
-    const dots = Array.from(slider.querySelectorAll(".dot"));
-    let index = 0;
-    let timer = null;
-
-    const goTo = (next) => {
-      index = (next + slides.length) % slides.length;
-      slides.forEach((slide, i) => slide.classList.toggle("is-active", i === index));
-      dots.forEach((dot, i) => {
-        dot.classList.toggle("is-active", i === index);
-        dot.setAttribute("aria-selected", String(i === index));
-      });
-    };
-
-    dots.forEach((dot, i) => {
-      dot.addEventListener("click", () => {
-        goTo(i);
-        restart();
-      });
-    });
-
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const start = () => {
-      if (prefersReducedMotion || slides.length < 2) return;
-      timer = window.setInterval(() => goTo(index + 1), 6000);
-    };
-    const restart = () => {
-      if (timer) window.clearInterval(timer);
-      start();
-    };
-    start();
-  }
-
   /* Reel volume slider + mute toggle + click-to-play/pause */
   document.querySelectorAll(".reel-card").forEach((card) => {
     const slider = card.querySelector(".reel-volume");

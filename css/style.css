@@ -472,59 +472,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 
 /* ============================================================
-   Selected work slider
-   ============================================================ */
-.work { padding: var(--space-6) 0 var(--space-6); }
-.work-slider {
-  position: relative;
-  max-width: var(--container);
-  margin: var(--space-4) auto 0;
-  border-top: 1px solid var(--line);
-}
-.work-slide {
-  display: none;
-  grid-template-columns: minmax(18rem, 32%) 1fr;
-  min-height: 30rem;
-}
-.work-slide.is-active { display: grid; }
-.work-info {
-  padding: var(--space-5) var(--space-4);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: var(--space-2);
-}
-.work-count { font-size: 0.75rem; color: var(--ink-soft); letter-spacing: 0.08em; }
-.work-title { font-family: var(--font-display); font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 500; }
-.work-meta { font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); }
-.work-agent { font-size: 0.9rem; color: var(--ink-soft); }
-.work-stats { display: flex; gap: var(--space-4); margin-top: var(--space-2); }
-.work-stats strong { display: block; font-family: var(--font-display); font-size: 1.4rem; font-weight: 500; }
-.work-stats span { font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
-
-.work-media {
-  position: relative;
-  background: linear-gradient(150deg, var(--gray-100), var(--blue-100) 60%, var(--blue-200));
-  min-height: 20rem;
-}
-.work-dots {
-  position: absolute;
-  bottom: var(--space-3);
-  left: var(--space-4);
-  display: flex;
-  gap: 0.5rem;
-  z-index: 2;
-}
-.dot { width: 1.6rem; height: 3px; background: var(--line); border-radius: 2px; transition: background-color 200ms var(--ease); }
-.dot.is-active { background: var(--accent); }
-
-@media (max-width: 860px) {
-  .work-slide { grid-template-columns: 1fr; min-height: 0; }
-  .work-media { aspect-ratio: 4 / 3; }
-  .work-dots { position: static; padding: var(--space-2) var(--space-4); }
-}
-
-/* ============================================================
    Feature grid
    ============================================================ */
 .feature-grid-inner {
