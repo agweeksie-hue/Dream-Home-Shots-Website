@@ -118,6 +118,7 @@
       card.addEventListener("click", (e) => {
         if (e.target.closest(".reel-volume-control")) return;
         if (video.paused) {
+          if (video.muted) setVolume(0.2);
           video.play().catch(() => {});
         } else {
           video.pause();
