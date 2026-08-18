@@ -87,11 +87,53 @@
     start();
   }
 
+  /* Reel expand-to-lightbox */
+  const lightbox = document.getElementById("reelLightbox");
+  const lightboxSlot = lightbox ? lightbox.querySelector(".lightbox-video-slot") : null;
+  const lightboxClose = lightbox ? lightbox.querySelector(".lightbox-close") : null;
+  let activeLightboxVideo = null;
+  let activeLightboxHome = null;
+  let reelPauseObserver = null;
+
+  const openLightbox = (video) => {
+    if (!lightbox || !lightboxSlot) return;
+    if (reelPauseObserver) reelPauseObserver.unobserve(video);
+    activeLightboxVideo = video;
+    activeLightboxHome = video.parentElement;
+    lightboxSlot.appendChild(video);
+    video.controls = true;
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+    video.play().catch(() => {});
+  };
+
+  const closeLightbox = () => {
+    if (!activeLightboxVideo) return;
+    activeLightboxVideo.controls = false;
+    activeLightboxHome.appendChild(activeLightboxVideo);
+    if (reelPauseObserver) reelPauseObserver.observe(activeLightboxVideo);
+    lightbox.hidden = true;
+    document.body.style.overflow = "";
+    activeLightboxVideo = null;
+    activeLightboxHome = null;
+  };
+
+  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && lightbox && !lightbox.hidden) closeLightbox();
+  });
+
   /* Reel volume slider + mute toggle + click-to-play/pause */
   document.querySelectorAll(".reel-card").forEach((card) => {
     const slider = card.querySelector(".reel-volume");
     const control = card.querySelector(".reel-volume-control");
     const toggleBtn = card.querySelector(".reel-volume-toggle");
+    const expandBtn = card.querySelector(".reel-expand");
     const video = card.querySelector(".reel-video");
 
     const setVolume = (level) => {
@@ -114,6 +156,13 @@
       });
     }
 
+    if (expandBtn && video) {
+      expandBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openLightbox(video);
+      });
+    }
+
     if (video) {
       card.addEventListener("click", (e) => {
         if (e.target.closest(".reel-volume-control")) return;
@@ -131,7 +180,7 @@
   /* Reel videos: pause when scrolled out of view (no autoplay on enter) */
   const reelVideos = document.querySelectorAll(".reel-video");
   if ("IntersectionObserver" in window && reelVideos.length) {
-    const reelPauseObserver = new IntersectionObserver(
+    reelPauseObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) entry.target.pause();
