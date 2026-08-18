@@ -393,18 +393,16 @@ ul { list-style: none; margin: 0; padding: 0; }
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  opacity: 1;
-  transition: opacity 150ms var(--ease);
+  background: rgba(11, 19, 32, 0.4);
+  opacity: 0;
+  transition: opacity 200ms var(--ease);
 }
+.reel-card:hover .reel-play-indicator { opacity: 1; }
 .reel-play-indicator svg {
-  width: 56px;
-  height: 56px;
-  padding: 15px;
-  border-radius: 50%;
-  background: rgba(11, 19, 32, 0.45);
+  width: 44px;
+  height: 44px;
   color: var(--white);
 }
-.reel-card.is-playing .reel-play-indicator { opacity: 0; }
 .reel-volume-control {
   position: absolute;
   z-index: 2;
