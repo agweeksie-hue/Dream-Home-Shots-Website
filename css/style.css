@@ -419,6 +419,13 @@ ul { list-style: none; margin: 0; padding: 0; }
   transition: opacity 150ms var(--ease);
 }
 .reel-volume-control:hover { opacity: 1; }
+.reel-volume-toggle {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 0.2em;
+  margin: -0.2em;
+}
 .reel-volume-control .icon-muted { display: none; }
 .reel-volume-control.is-muted .icon-muted { display: block; }
 .reel-volume-control.is-muted .icon-unmuted { display: none; }

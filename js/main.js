@@ -87,18 +87,30 @@
     start();
   }
 
-  /* Reel volume slider + click-to-play/pause */
+  /* Reel volume slider + mute toggle + click-to-play/pause */
   document.querySelectorAll(".reel-card").forEach((card) => {
     const slider = card.querySelector(".reel-volume");
     const control = card.querySelector(".reel-volume-control");
+    const toggleBtn = card.querySelector(".reel-volume-toggle");
     const video = card.querySelector(".reel-video");
+
+    const setVolume = (level) => {
+      video.volume = level;
+      video.muted = level === 0;
+      control.classList.toggle("is-muted", level === 0);
+      slider.value = level;
+      slider.style.setProperty("--fill", `${level * 100}%`);
+      toggleBtn.setAttribute("aria-label", level === 0 ? "Unmute" : "Mute");
+    };
+
     if (slider && video) {
-      slider.addEventListener("input", () => {
-        const level = Number(slider.value);
-        video.volume = level;
-        video.muted = level === 0;
-        control.classList.toggle("is-muted", level === 0);
-        slider.style.setProperty("--fill", `${level * 100}%`);
+      slider.addEventListener("input", () => setVolume(Number(slider.value)));
+    }
+
+    if (toggleBtn && video) {
+      toggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setVolume(Number(slider.value) === 0 ? 1 / 3 : 0);
       });
     }
 
