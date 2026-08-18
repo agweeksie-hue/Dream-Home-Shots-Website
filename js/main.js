@@ -51,6 +51,58 @@
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
 
+  /* Stats count-up on scroll */
+  const statEls = document.querySelectorAll(".stats .stat strong");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (statEls.length && "IntersectionObserver" in window && !prefersReducedMotion) {
+    const parseStat = (text) => {
+      const match = text.match(/[\d,]+/);
+      if (!match) return null;
+      const raw = match[0];
+      return {
+        value: parseInt(raw.replace(/,/g, ""), 10),
+        prefix: text.slice(0, match.index),
+        suffix: text.slice(match.index + raw.length),
+        hasComma: raw.includes(","),
+      };
+    };
+    const formatStat = (n, hasComma) =>
+      hasComma ? Math.round(n).toLocaleString("en-US") : String(Math.round(n));
+
+    const stats = Array.from(statEls)
+      .map((el) => ({ el, stat: parseStat(el.textContent.trim()) }))
+      .filter(({ stat }) => stat);
+
+    stats.forEach(({ el, stat }) => {
+      el.textContent = `${stat.prefix}${formatStat(0, stat.hasComma)}${stat.suffix}`;
+    });
+
+    const animateStat = (el, stat) => {
+      const duration = 1500;
+      const start = performance.now();
+      const step = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = `${stat.prefix}${formatStat(stat.value * eased, stat.hasComma)}${stat.suffix}`;
+        if (progress < 1) window.requestAnimationFrame(step);
+      };
+      window.requestAnimationFrame(step);
+    };
+
+    const statsObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const match = stats.find(({ el }) => el === entry.target);
+          if (match) animateStat(match.el, match.stat);
+          statsObserver.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.5 }
+    );
+    stats.forEach(({ el }) => statsObserver.observe(el));
+  }
+
   /* Reel volume slider + mute toggle + click-to-play/pause */
   document.querySelectorAll(".reel-card").forEach((card) => {
     const slider = card.querySelector(".reel-volume");
