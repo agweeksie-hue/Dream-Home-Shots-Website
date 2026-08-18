@@ -55,22 +55,27 @@
   const statEls = document.querySelectorAll(".stats .stat strong");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (statEls.length && "IntersectionObserver" in window && !prefersReducedMotion) {
-    const parseStat = (text) => {
+    const parseStat = (el) => {
+      const text = el.textContent.trim();
       const match = text.match(/[\d,]+/);
       if (!match) return null;
       const raw = match[0];
+      const countToAttr = el.dataset.countTo;
+      const value = countToAttr ? parseInt(countToAttr, 10) : parseInt(raw.replace(/,/g, ""), 10);
+      const suffix = el.dataset.countSuffix !== undefined ? el.dataset.countSuffix : text.slice(match.index + raw.length);
       return {
-        value: parseInt(raw.replace(/,/g, ""), 10),
+        value,
         prefix: text.slice(0, match.index),
-        suffix: text.slice(match.index + raw.length),
-        hasComma: raw.includes(","),
+        suffix,
+        hasComma: raw.includes(",") || Boolean(countToAttr),
+        finalText: text,
       };
     };
     const formatStat = (n, hasComma) =>
       hasComma ? Math.round(n).toLocaleString("en-US") : String(Math.round(n));
 
     const stats = Array.from(statEls)
-      .map((el) => ({ el, stat: parseStat(el.textContent.trim()) }))
+      .map((el) => ({ el, stat: parseStat(el) }))
       .filter(({ stat }) => stat);
 
     stats.forEach(({ el, stat }) => {
@@ -82,9 +87,13 @@
       const start = performance.now();
       const step = (now) => {
         const progress = Math.min((now - start) / duration, 1);
+        if (progress >= 1) {
+          el.textContent = stat.finalText;
+          return;
+        }
         const eased = 1 - Math.pow(1 - progress, 3);
         el.textContent = `${stat.prefix}${formatStat(stat.value * eased, stat.hasComma)}${stat.suffix}`;
-        if (progress < 1) window.requestAnimationFrame(step);
+        window.requestAnimationFrame(step);
       };
       window.requestAnimationFrame(step);
     };
