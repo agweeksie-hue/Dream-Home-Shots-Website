@@ -403,6 +403,9 @@ ul { list-style: none; margin: 0; padding: 0; }
   height: 44px;
   color: var(--white);
 }
+.reel-play-indicator .icon-pause { display: none; }
+.reel-card.is-playing .reel-play-indicator .icon-play { display: none; }
+.reel-card.is-playing .reel-play-indicator .icon-pause { display: block; }
 .reel-volume-control {
   position: absolute;
   z-index: 2;
