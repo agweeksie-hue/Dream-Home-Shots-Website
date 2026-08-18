@@ -384,7 +384,9 @@ ul { list-style: none; margin: 0; padding: 0; }
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 300ms var(--ease);
 }
+.reel-card:hover .reel-video { transform: scale(1.05); }
 .reel-card { cursor: pointer; }
 .reel-play-indicator {
   position: absolute;
