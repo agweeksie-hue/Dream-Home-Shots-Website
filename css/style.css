@@ -657,7 +657,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .cta {
   max-width: 44rem;
   margin: 0 auto;
-  padding: var(--space-7) var(--space-3);
+  padding: var(--space-5) var(--space-3) var(--space-7);
   text-align: center;
   display: grid;
   justify-items: center;
