@@ -866,9 +866,33 @@ section[id] { scroll-margin-top: 5rem; }
 }
 .inline-cta p { color: var(--ink-soft); max-width: 32rem; }
 
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  text-align: center;
+}
+.process-step { display: grid; gap: var(--space-2); justify-items: center; }
+.process-step-num {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent-tint);
+  color: var(--accent-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+.process-step h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.2rem; }
+.process-step p { color: var(--ink-soft); font-size: 0.9rem; max-width: 20rem; }
+
 @media (max-width: 860px) {
   .portfolio-hero { padding-top: var(--space-6); }
   .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+  .process-steps { grid-template-columns: 1fr; gap: var(--space-5); }
 }
 @media (max-width: 560px) {
   .portfolio-grid { gap: var(--space-1); }
