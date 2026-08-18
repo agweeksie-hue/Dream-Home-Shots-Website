@@ -699,6 +699,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 @media (max-width: 560px) {
   .form-row { grid-template-columns: 1fr; }
+  .cta-direct a { display: block; margin-top: 0.3rem; }
 }
 
 /* ============================================================
