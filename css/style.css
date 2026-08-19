@@ -937,9 +937,9 @@ section[id] { scroll-margin-top: 5rem; }
   width: 100%;
   height: auto;
   object-fit: cover;
-  transition: transform 400ms var(--ease);
+  transition: transform 550ms var(--ease);
 }
-.lineup-card-image:hover { transform: scale(1.08); }
+.lineup-card-image:hover { transform: scale(1.03); }
 .lineup-card h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; }
 .lineup-card p { color: var(--ink-soft); font-size: 0.85rem; }
 .lineup-card-actions { display: flex; align-items: center; justify-content: center; gap: var(--space-2); margin-top: var(--space-1); }
