@@ -379,9 +379,9 @@ section[id] { scroll-margin-top: 5rem; }
   border-radius: 10px;
   overflow: hidden;
   isolation: isolate;
-  transition: transform 300ms var(--ease);
+  transition: transform 500ms var(--ease);
 }
-.reel-card:hover { transform: scale(1.05); }
+.reel-card:hover { transform: scale(1.03); }
 .reel-media {
   position: absolute;
   inset: 0;
