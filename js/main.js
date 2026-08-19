@@ -112,6 +112,32 @@
     stats.forEach(({ el }) => statsObserver.observe(el));
   }
 
+  /* Lineup card carousel */
+  document.querySelectorAll(".lineup-section").forEach((section) => {
+    const track = section.querySelector(".lineup-track");
+    const prevBtn = section.querySelector(".lineup-prev");
+    const nextBtn = section.querySelector(".lineup-next");
+    if (!track) return;
+
+    const scrollByCard = (dir) => {
+      const card = track.querySelector(".lineup-card");
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      const distance = card ? card.getBoundingClientRect().width + gap : 260;
+      track.scrollBy({ left: dir * distance, behavior: "smooth" });
+    };
+    if (prevBtn) prevBtn.addEventListener("click", () => scrollByCard(-1));
+    if (nextBtn) nextBtn.addEventListener("click", () => scrollByCard(1));
+
+    const updateNav = () => {
+      if (!prevBtn || !nextBtn) return;
+      prevBtn.disabled = track.scrollLeft <= 4;
+      nextBtn.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
+    };
+    track.addEventListener("scroll", updateNav, { passive: true });
+    window.addEventListener("resize", updateNav, { passive: true });
+    updateNav();
+  });
+
   /* Reel volume slider + mute toggle + click-to-play/pause */
   document.querySelectorAll(".reel-card").forEach((card) => {
     const slider = card.querySelector(".reel-volume");
