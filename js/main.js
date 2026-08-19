@@ -135,6 +135,7 @@
     };
     track.addEventListener("scroll", updateNav, { passive: true });
     window.addEventListener("resize", updateNav, { passive: true });
+    track.scrollLeft = 0;
     updateNav();
   });
 
