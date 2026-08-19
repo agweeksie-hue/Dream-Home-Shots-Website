@@ -144,7 +144,7 @@
     };
 
     const scrollByCard = (dir) => {
-      const card = track.querySelector(".lineup-card");
+      const card = track.firstElementChild;
       const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
       const distance = card ? card.getBoundingClientRect().width + gap : 260;
       animateScrollTo(track.scrollLeft + dir * distance);

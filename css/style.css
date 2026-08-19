@@ -971,6 +971,42 @@ section[id] { scroll-margin-top: 5rem; }
 .lineup-nav button:hover:not(:disabled) { border-color: var(--accent-strong); }
 .lineup-nav button:disabled { opacity: 0.35; cursor: default; }
 
+.benefit-card {
+  flex: 0 0 clamp(260px, 24vw, 300px);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: var(--white);
+  border-radius: 16px;
+  padding: var(--space-3);
+  box-shadow: 0 1px 3px rgba(11, 19, 32, 0.08);
+}
+.benefit-eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 0.6rem; }
+.benefit-card h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.3rem; line-height: 1.2; margin-bottom: 0.6rem; }
+.benefit-card p:not(.benefit-eyebrow) { color: var(--ink-soft); font-size: 0.88rem; }
+.benefit-card-image {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  margin-top: var(--space-3);
+}
+.benefit-card-corner {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--navy-900);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 150ms var(--ease);
+}
+.benefit-card-corner:hover { background: var(--accent-strong); }
+
 @media (max-width: 860px) {
   .portfolio-hero { padding-top: var(--space-6); }
   .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
@@ -981,4 +1017,5 @@ section[id] { scroll-margin-top: 5rem; }
   .category-nav { gap: var(--space-1); }
   .category-nav a { padding: 0.55em 1em; font-size: 0.68rem; }
   .lineup-card { flex-basis: 68vw; }
+  .benefit-card { flex-basis: 78vw; }
 }
