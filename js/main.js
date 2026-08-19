@@ -119,11 +119,35 @@
     const nextBtn = section.querySelector(".lineup-next");
     if (!track) return;
 
+    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+    const animateScrollTo = (targetLeft, duration = 650) => {
+      // Mandatory scroll-snap re-corrects to the nearest snap point after every
+      // scrollLeft write, which fights a multi-frame animation -- suspend it
+      // for the duration of the animation and restore it once we land exactly
+      // on the (already snap-aligned) target.
+      track.style.scrollSnapType = "none";
+      const startLeft = track.scrollLeft;
+      const maxLeft = track.scrollWidth - track.clientWidth;
+      const clampedTarget = Math.max(0, Math.min(maxLeft, targetLeft));
+      const change = clampedTarget - startLeft;
+      const startTime = performance.now();
+      const step = (now) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        track.scrollLeft = startLeft + change * easeOutCubic(progress);
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+          track.style.scrollSnapType = "";
+        }
+      };
+      window.requestAnimationFrame(step);
+    };
+
     const scrollByCard = (dir) => {
       const card = track.querySelector(".lineup-card");
       const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
       const distance = card ? card.getBoundingClientRect().width + gap : 260;
-      track.scrollBy({ left: dir * distance, behavior: "smooth" });
+      animateScrollTo(track.scrollLeft + dir * distance);
     };
     if (prevBtn) prevBtn.addEventListener("click", () => scrollByCard(-1));
     if (nextBtn) nextBtn.addEventListener("click", () => scrollByCard(1));
