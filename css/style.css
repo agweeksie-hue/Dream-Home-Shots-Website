@@ -929,7 +929,9 @@ section[id] { scroll-margin-top: 5rem; }
   display: grid;
   gap: var(--space-2);
   text-align: center;
+  transition: opacity 600ms var(--ease), transform 400ms var(--ease);
 }
+.lineup-card:hover { transform: scale(1.05); }
 .lineup-card-image { aspect-ratio: 1 / 1; border-radius: 12px; width: 100%; height: auto; object-fit: cover; }
 .lineup-card h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; }
 .lineup-card p { color: var(--ink-soft); font-size: 0.85rem; }
