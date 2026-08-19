@@ -924,7 +924,7 @@ section[id] { scroll-margin-top: 5rem; }
 }
 .lineup-track::-webkit-scrollbar { display: none; }
 .lineup-card {
-  flex: 0 0 clamp(220px, 22vw, 260px);
+  flex: 0 0 clamp(260px, 26vw, 320px);
   scroll-snap-align: start;
   display: grid;
   gap: var(--space-2);
