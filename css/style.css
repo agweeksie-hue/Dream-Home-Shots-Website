@@ -930,7 +930,7 @@ section[id] { scroll-margin-top: 5rem; }
   gap: var(--space-2);
   text-align: center;
 }
-.lineup-card-image { aspect-ratio: 1 / 1; border-radius: 12px; }
+.lineup-card-image { aspect-ratio: 1 / 1; border-radius: 12px; width: 100%; height: auto; object-fit: cover; }
 .lineup-card h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; }
 .lineup-card p { color: var(--ink-soft); font-size: 0.85rem; }
 .lineup-card-actions { display: flex; align-items: center; justify-content: center; gap: var(--space-2); margin-top: var(--space-1); }
