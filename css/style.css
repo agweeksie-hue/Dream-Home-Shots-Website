@@ -992,6 +992,7 @@ section[id] { scroll-margin-top: 5rem; }
   aspect-ratio: 1 / 1;
   border-radius: 12px;
   margin-top: var(--space-3);
+  background: var(--gray-100);
 }
 .benefit-photo-guided-shopping {
   background-image: url("../assets/images/benefit-guided-shopping.jpg");
