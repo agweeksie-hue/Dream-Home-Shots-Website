@@ -993,6 +993,11 @@ section[id] { scroll-margin-top: 5rem; }
   border-radius: 12px;
   margin-top: var(--space-3);
 }
+.benefit-photo-guided-shopping {
+  background-image: url("../assets/images/benefit-guided-shopping.jpg");
+  background-size: cover;
+  background-position: center;
+}
 .benefit-card-corner {
   position: absolute;
   bottom: 12px;
