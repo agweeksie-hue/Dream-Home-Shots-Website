@@ -1004,22 +1004,6 @@ section[id] { scroll-margin-top: 5rem; }
   background-size: cover;
   background-position: center;
 }
-.benefit-card-corner {
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--navy-900);
-  color: var(--white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 150ms var(--ease);
-}
-.benefit-card-corner:hover { background: var(--accent-strong); }
-
 @media (max-width: 860px) {
   .portfolio-hero { padding-top: var(--space-6); }
   .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
