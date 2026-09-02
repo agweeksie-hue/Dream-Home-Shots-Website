@@ -994,6 +994,11 @@ section[id] { scroll-margin-top: 5rem; }
   margin-top: var(--space-3);
   background: var(--gray-100);
 }
+.benefit-photo-fast-turnaround {
+  background-image: url("../assets/images/benefit-fast-turnaround.jpg");
+  background-size: cover;
+  background-position: center;
+}
 .benefit-photo-guided-shopping {
   background-image: url("../assets/images/benefit-guided-shopping.jpg");
   background-size: cover;
