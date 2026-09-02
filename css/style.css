@@ -1006,9 +1006,10 @@ section[id] { scroll-margin-top: 5rem; }
   background-color: transparent;
 }
 .benefit-photo-guided-shopping {
-  background-image: url("../assets/images/benefit-guided-shopping.jpg");
+  background-image: url("../assets/images/benefit-guided-shopping.png");
   background-size: cover;
   background-position: center;
+  background-color: transparent;
 }
 .benefit-photo-no-heavy-lifting {
   background-image: url("../assets/images/benefit-no-heavy-lifting.jpg");
