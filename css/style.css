@@ -995,9 +995,10 @@ section[id] { scroll-margin-top: 5rem; }
   background: var(--gray-100);
 }
 .benefit-photo-fast-turnaround {
-  background-image: url("../assets/images/benefit-fast-turnaround.jpg");
+  background-image: url("../assets/images/benefit-fast-turnaround.png");
   background-size: cover;
   background-position: center;
+  background-color: transparent;
 }
 .benefit-photo-easy-booking {
   background-image: url("../assets/images/benefit-easy-booking.png");
