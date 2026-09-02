@@ -999,6 +999,11 @@ section[id] { scroll-margin-top: 5rem; }
   background-size: cover;
   background-position: center;
 }
+.benefit-photo-easy-booking {
+  background-image: url("../assets/images/benefit-easy-booking.jpg");
+  background-size: cover;
+  background-position: center;
+}
 .benefit-photo-guided-shopping {
   background-image: url("../assets/images/benefit-guided-shopping.jpg");
   background-size: cover;
