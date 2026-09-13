@@ -893,6 +893,7 @@ section[id] { scroll-margin-top: 5rem; }
    Lineup carousel (photography types)
    ============================================================ */
 .lineup-section { padding: var(--space-6) var(--space-3); }
+.lineup-section + .lineup-section { padding-top: var(--space-4); }
 .lineup-head {
   max-width: var(--container);
   margin: 0 auto var(--space-2);
