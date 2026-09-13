@@ -846,6 +846,14 @@ section[id] { scroll-margin-top: 5rem; }
 }
 .portfolio-tile-play svg { width: 40px; height: 40px; }
 
+.range-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+.range-tile { aspect-ratio: 5 / 4; }
+.range-tile .portfolio-tile-caption { font-size: 0.85rem; letter-spacing: 0.04em; padding: var(--space-3); }
+
 .ph-a { background: linear-gradient(160deg, var(--blue-50) 0%, var(--blue-100) 55%, var(--blue-200) 100%); }
 .ph-b { background: linear-gradient(150deg, var(--gray-50) 0%, var(--gray-100) 55%, var(--gray-200) 100%); }
 .ph-c { background: linear-gradient(160deg, var(--navy-800) 0%, var(--navy-900) 55%, #05090f 100%); }
@@ -1022,6 +1030,7 @@ section[id] { scroll-margin-top: 5rem; }
   .portfolio-hero { padding-top: var(--space-6); }
   .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
   .process-steps { grid-template-columns: 1fr; gap: var(--space-5); }
+  .range-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .lineup-head { padding-left: var(--space-3); }
