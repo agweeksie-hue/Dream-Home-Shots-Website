@@ -1022,6 +1022,13 @@ section[id] { scroll-margin-top: 5rem; }
   .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
   .process-steps { grid-template-columns: 1fr; gap: var(--space-5); }
 }
+@media (max-width: 640px) {
+  .lineup-head { padding-left: var(--space-3); }
+  .lineup-track {
+    padding-left: var(--space-3);
+    scroll-padding-left: var(--space-3);
+  }
+}
 @media (max-width: 560px) {
   .portfolio-grid { gap: var(--space-1); }
   .category-nav { gap: var(--space-1); }
