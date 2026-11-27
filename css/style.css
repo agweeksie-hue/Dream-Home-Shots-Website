@@ -764,6 +764,11 @@ section[id] { scroll-margin-top: 5rem; }
   color: rgba(255, 255, 255, 0.78);
   font-size: 1.05rem;
 }
+.portfolio-hero-sub-lg {
+  max-width: 40rem;
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  line-height: 1.4;
+}
 .portfolio-hero-actions {
   display: flex;
   gap: var(--space-2);
