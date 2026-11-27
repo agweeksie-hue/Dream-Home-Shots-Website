@@ -858,6 +858,17 @@ section[id] { scroll-margin-top: 5rem; }
 .ph-b { background: linear-gradient(150deg, var(--gray-50) 0%, var(--gray-100) 55%, var(--gray-200) 100%); }
 .ph-c { background: linear-gradient(160deg, var(--navy-800) 0%, var(--navy-900) 55%, #05090f 100%); }
 
+.dual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-5);
+}
+.dual-col { text-align: center; }
+.dual-col h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.2rem; margin-bottom: 0.4rem; }
+.dual-col > p { color: var(--ink-soft); margin-bottom: var(--space-2); }
+.dual-col .portfolio-grid { grid-template-columns: repeat(2, 1fr); margin-bottom: var(--space-2); }
+#tours { scroll-margin-top: 5rem; }
+
 .inline-cta {
   padding: var(--space-5) var(--space-3);
   text-align: center;
@@ -1031,6 +1042,7 @@ section[id] { scroll-margin-top: 5rem; }
   .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
   .process-steps { grid-template-columns: 1fr; gap: var(--space-5); }
   .range-grid { grid-template-columns: 1fr; }
+  .dual-grid { grid-template-columns: 1fr; gap: var(--space-4); }
 }
 @media (max-width: 640px) {
   .lineup-head { padding-left: var(--space-3); }
