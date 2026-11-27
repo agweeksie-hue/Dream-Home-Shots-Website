@@ -868,6 +868,11 @@ section[id] { scroll-margin-top: 5rem; }
 .dual-col > p { color: var(--ink-soft); margin-bottom: var(--space-2); }
 .dual-col .portfolio-grid { grid-template-columns: repeat(2, 1fr); margin-bottom: var(--space-2); }
 #tours { scroll-margin-top: 5rem; }
+.range-photo-luxury {
+  background-image: url("../assets/images/range-luxury-estate.jpg");
+  background-size: cover;
+  background-position: center;
+}
 
 .inline-cta {
   padding: var(--space-5) var(--space-3);
