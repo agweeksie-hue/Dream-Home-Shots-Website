@@ -42,9 +42,6 @@
         const filter = tab.dataset.filter;
         tabs.forEach((t) => t.classList.toggle("is-active", t === tab));
         applyFilter(filter);
-
-        const target = filter === "all" ? filterNav : document.getElementById(tab.getAttribute("href").slice(1));
-        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
   }

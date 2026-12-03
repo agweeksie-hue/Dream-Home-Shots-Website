@@ -752,12 +752,13 @@ section[id] { scroll-margin-top: 5rem; }
    ============================================================ */
 .portfolio-hero {
   position: relative;
-  padding: var(--space-6) var(--space-3);
+  padding: var(--space-6) var(--space-3) var(--space-3);
   text-align: left;
   color: var(--ink);
   background: var(--white);
   overflow: hidden;
 }
+.portfolio-hero + .portfolio-category { padding-top: var(--space-4); }
 .portfolio-hero-media {
   position: absolute;
   inset: 0;
