@@ -835,6 +835,7 @@ section[id] { scroll-margin-top: 5rem; }
   gap: var(--space-2);
   justify-items: center;
 }
+.portfolio-category-head .section-title.center { margin-bottom: 0; }
 .portfolio-category-desc { color: var(--ink-soft); }
 .portfolio-category-head .btn { margin-top: var(--space-1); }
 
