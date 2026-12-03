@@ -14,6 +14,41 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
+  /* Portfolio filter tabs: show only the matching category's section(s) */
+  const filterNav = document.querySelector(".portfolio-filter-tabs");
+  if (filterNav) {
+    const tabs = filterNav.querySelectorAll("a");
+    const sections = document.querySelectorAll("[data-category]");
+
+    const applyFilter = (filter) => {
+      sections.forEach((el) => {
+        const category = el.dataset.category;
+        let show;
+        if (category === "floor-plans-tours") {
+          show = filter === "all" || filter === "floor-plans" || filter === "tours";
+        } else if (category === "cta") {
+          show = filter === "all";
+        } else {
+          show = filter === "all" || filter === category;
+        }
+        el.hidden = !show;
+        if (show) el.querySelectorAll(".reveal").forEach((r) => r.classList.add("is-visible"));
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", (e) => {
+        e.preventDefault();
+        const filter = tab.dataset.filter;
+        tabs.forEach((t) => t.classList.toggle("is-active", t === tab));
+        applyFilter(filter);
+
+        const target = filter === "all" ? filterNav : document.getElementById(tab.getAttribute("href").slice(1));
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
+
   /* Mobile nav toggle */
   const menuToggle = document.getElementById("menuToggle");
   const mobileNav = document.getElementById("mobileNav");

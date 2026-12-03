@@ -54,19 +54,19 @@
       <p class="eyebrow">Portfolio</p>
       <h1 class="section-title portfolio-hero-title">The Work.</h1>
 
-      <nav class="portfolio-filter-tabs" aria-label="Jump to service">
-        <a href="#photography" class="is-active">All</a>
-        <a href="#photography">Photos</a>
-        <a href="#drone">Drone</a>
-        <a href="#video">Video</a>
-        <a href="#floor-plans">Floor Plans</a>
-        <a href="#tours">3D Tours</a>
+      <nav class="portfolio-filter-tabs" aria-label="Filter portfolio">
+        <a href="#photography" data-filter="all" class="is-active">All</a>
+        <a href="#photography" data-filter="photography">Photos</a>
+        <a href="#drone" data-filter="drone">Drone</a>
+        <a href="#video" data-filter="video">Video</a>
+        <a href="#floor-plans" data-filter="floor-plans">Floor Plans</a>
+        <a href="#tours" data-filter="tours">3D Tours</a>
       </nav>
     </div>
   </section>
 
   <!-- ============ PHOTOGRAPHY ============ -->
-  <section class="portfolio-category" id="photography" aria-labelledby="photography-heading">
+  <section class="portfolio-category" id="photography" data-category="photography" aria-labelledby="photography-heading">
     <div class="portfolio-category-inner">
       <div class="portfolio-category-head reveal">
         <h2 class="section-title center" id="photography-heading">Photos Inside and Out</h2>
@@ -86,7 +86,7 @@
   </section>
 
   <!-- ============ DRONE ============ -->
-  <section class="portfolio-category portfolio-category--alt" id="drone" aria-labelledby="drone-heading">
+  <section class="portfolio-category portfolio-category--alt" id="drone" data-category="drone" aria-labelledby="drone-heading">
     <div class="portfolio-category-inner">
       <div class="portfolio-category-head reveal">
         <h2 class="section-title center" id="drone-heading">Drone Photos From Above</h2>
@@ -106,7 +106,7 @@
   </section>
 
   <!-- ============ VIDEO ============ -->
-  <section class="portfolio-category" id="video" aria-labelledby="video-heading">
+  <section class="portfolio-category" id="video" data-category="video" aria-labelledby="video-heading">
     <div class="portfolio-category-inner">
       <div class="portfolio-category-head reveal">
         <h2 class="section-title center" id="video-heading">Videos That Show the Home</h2>
@@ -144,7 +144,7 @@
   </section>
 
   <!-- ============ FLOOR PLANS & 3D TOURS ============ -->
-  <section class="portfolio-category" id="floor-plans" aria-labelledby="floor-plans-heading">
+  <section class="portfolio-category" id="floor-plans" data-category="floor-plans-tours" aria-labelledby="floor-plans-heading">
     <div class="portfolio-category-inner">
       <div class="portfolio-category-head reveal">
         <p class="eyebrow center">Also Available</p>
@@ -152,7 +152,7 @@
         <p class="portfolio-category-desc">Two more ways to show off the home.</p>
       </div>
       <div class="dual-grid reveal-group">
-        <div class="dual-col">
+        <div class="dual-col" data-category="floor-plans">
           <h3>Floor Plans</h3>
           <p>A simple map of each room. Buyers see the layout fast.</p>
           <div class="portfolio-grid dual-portfolio-grid">
@@ -162,7 +162,7 @@
           </div>
           <a class="lineup-link" href="https://portal.dreamhomeshots.com/book/primary" target="_blank" rel="noopener">Book Floor Plans &gt;</a>
         </div>
-        <div class="dual-col" id="tours">
+        <div class="dual-col" id="tours" data-category="tours">
           <h3>3D Tours</h3>
           <p>Walk through the home online. Anytime, from anywhere.</p>
           <div class="portfolio-grid dual-portfolio-grid">
@@ -177,7 +177,7 @@
   </section>
 
   <!-- ============ INLINE CTA ============ -->
-  <section class="inline-cta reveal">
+  <section class="inline-cta reveal" data-category="cta">
     <h2>Want it all in one shoot?</h2>
     <p>Book once. Get photos, drone, video, and more.</p>
     <a class="btn btn-solid" href="https://portal.dreamhomeshots.com/book/primary" target="_blank" rel="noopener">See Pricing</a>
