@@ -32,7 +32,7 @@
         "Interactive floor plan",
         "Virtual staging"
       ],
-      video: { src: "assets/video/pool-353-premium.mp4", poster: IMG + "pool-353-front.jpg" },
+      video: { src: "assets/video/pool-353-premium.mp4" },
       tour: "https://www.zillow.com/view-imx/31fa315a-3437-4dcc-94f9-ccbf1af46222?setAttribution=mls&wl=true&initialViewType=pano&utm_source=dashboard",
       tourLabel: "Launch the Zillow tour",
       proof: "Three shoots for one listing: photos and drone, a Premium Video, then the 3D tour and interactive floor plan."
@@ -203,7 +203,9 @@
   const openVideobox = (home, trigger) => {
     vbReturnFocus = trigger || null;
     vbVideo.src = home.video.src;
-    vbVideo.poster = home.video.poster || "";
+    // Paused on the first frame (no poster): nudge to 0.1s once
+    // metadata loads so the opening frame paints.
+    vbVideo.addEventListener("loadedmetadata", () => { vbVideo.currentTime = 0.1; }, { once: true });
     vbCap.textContent = `${home.addr}, ${home.town} — Premium Video`;
     videobox.hidden = false;
     document.body.style.overflow = "hidden";
