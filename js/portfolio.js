@@ -80,19 +80,21 @@
   ];
 
   /* ---------- Photo gallery ---------- */
+  /* Real photos from the three featured shoots above (Dec 2026),
+     plus one twilight frame from earlier work. */
   const PHOTOS = [
-    { src: IMG + "lineup-interior-photography.jpg", cat: "interior", catLabel: "Interior", room: "Living Room", pos: "50% 50%" },
-    { src: IMG + "lineup-interior-photography.jpg", cat: "interior", catLabel: "Interior", room: "Kitchen", pos: "18% 62%" },
-    { src: IMG + "feature-real-estate-photography.png", cat: "interior", catLabel: "Interior", room: "Primary Suite", pos: "50% 40%" },
-    { src: IMG + "lineup-interior-photography.jpg", cat: "interior", catLabel: "Interior", room: "Family Room", pos: "82% 42%" },
-    { src: IMG + "lineup-exterior-photography.jpg", cat: "exterior", catLabel: "Exterior", room: "Front Exterior", pos: "50% 50%" },
-    { src: IMG + "range-luxury-estate.jpg", cat: "exterior", catLabel: "Exterior", room: "Rear + Yard", pos: "50% 60%" },
-    { src: IMG + "range-fixer-upper.jpg", cat: "exterior", catLabel: "Exterior", room: "Fixer-Upper", pos: "50% 50%" },
-    { src: IMG + "lineup-drone-photography.jpg", cat: "drone", catLabel: "Drone", room: "Aerial — Lot & Setting", pos: "50% 50%" },
-    { src: IMG + "lineup-drone-photography.jpg", cat: "drone", catLabel: "Drone", room: "Neighborhood", pos: "30% 30%" },
-    { src: IMG + "lineup-twilight-photography.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight Exterior", pos: "50% 50%" },
-    { src: IMG + "lineup-twilight-photography.jpg", cat: "twilight", catLabel: "Twilight", room: "Dusk — Lights On", pos: "72% 62%" },
-    { src: IMG + "feature-real-estate-photography.png", cat: "interior", catLabel: "Interior", room: "Dining", pos: "30% 62%" }
+    { src: IMG + "gal-warren-living.jpg", cat: "interior", catLabel: "Interior", room: "Living Room", pos: "50% 50%" },
+    { src: IMG + "gal-pool-kitchen.jpg", cat: "interior", catLabel: "Interior", room: "Kitchen", pos: "50% 50%" },
+    { src: IMG + "gal-pool-bath.jpg", cat: "interior", catLabel: "Interior", room: "Primary Bath", pos: "50% 50%" },
+    { src: IMG + "gal-lognrock-suite.jpg", cat: "interior", catLabel: "Interior", room: "Primary Suite", pos: "50% 50%" },
+    { src: IMG + "gal-lognrock-dining.jpg", cat: "interior", catLabel: "Interior", room: "Dining", pos: "50% 50%" },
+    { src: IMG + "gal-warren-front.jpg", cat: "exterior", catLabel: "Exterior", room: "Front Exterior", pos: "50% 50%" },
+    { src: IMG + "gal-warren-patio.jpg", cat: "exterior", catLabel: "Exterior", room: "Lakefront Patio", pos: "50% 50%" },
+    { src: IMG + "gal-pool-porch.jpg", cat: "exterior", catLabel: "Exterior", room: "Covered Porch", pos: "50% 50%" },
+    { src: IMG + "gal-pool-aerial.jpg", cat: "drone", catLabel: "Drone", room: "Aerial — Lot & Setting", pos: "50% 50%" },
+    { src: IMG + "gal-warren-lake.jpg", cat: "drone", catLabel: "Drone", room: "Aerial — Lake", pos: "50% 50%" },
+    { src: IMG + "gal-lognrock-aerial.jpg", cat: "drone", catLabel: "Drone", room: "Aerial — Wooded Lot", pos: "50% 50%" },
+    { src: IMG + "lineup-twilight-photography.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight Exterior", pos: "50% 50%" }
   ];
 
   /* ---------- Video types ---------- */
@@ -432,7 +434,7 @@
 
   const PLANS = {
     main: `
-      <svg viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="-16 -16 832 592" xmlns="http://www.w3.org/2000/svg">
         <rect x="6" y="6" width="788" height="548" fill="#F7F8FA"/>
         ${room(30, 30, 300, 210, "Living Room", "18' × 14'", "#F1F5FA")}
         ${room(330, 30, 210, 210, "Kitchen", "14' × 12'", "#FFFFFF")}
@@ -455,7 +457,7 @@
         </g>
       </svg>`,
     upper: `
-      <svg viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="-16 -16 832 592" xmlns="http://www.w3.org/2000/svg">
         <rect x="6" y="6" width="788" height="548" fill="#F7F8FA"/>
         ${room(30, 30, 320, 240, "Primary Suite", "17' × 14'", "#F1F5FA")}
         ${room(350, 30, 200, 240, "Bath", "10' × 7'", "#FFFFFF")}
