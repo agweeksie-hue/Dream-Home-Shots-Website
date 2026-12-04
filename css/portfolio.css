@@ -271,72 +271,24 @@
 }
 .pf-photo.is-hidden { display: none; }
 
-/* Day vs twilight compare */
-.pf-compare {
+/* Hero shot */
+.pf-hero {
   display: grid;
   grid-template-columns: 1fr 1.6fr;
   gap: var(--space-4);
   align-items: center;
   margin-top: var(--space-5);
 }
-.pf-compare-copy h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; margin: 0 0 var(--space-2); }
-.pf-compare-copy p { color: var(--ink-soft); line-height: 1.65; margin: 0; }
-.pf-compare-frame {
-  position: relative;
+.pf-hero-copy h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; margin: 0 0 var(--space-2); }
+.pf-hero-copy p { color: var(--ink-soft); line-height: 1.65; margin: 0; }
+.pf-hero-frame {
   border-radius: 4px;
   overflow: hidden;
   aspect-ratio: 16 / 10;
   background: var(--navy-900);
-  touch-action: none;
-  user-select: none;
 }
-.pf-compare-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.pf-compare-img--dusk { clip-path: inset(0 0 0 50%); }
-.pf-compare-tag {
-  position: absolute;
-  top: 12px;
-  padding: 0.3em 0.8em;
-  border-radius: 2px;
-  background: rgba(11,19,32,.72);
-  color: var(--white);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  z-index: 3;
-}
-.pf-compare-tag--day { left: 12px; }
-.pf-compare-tag--dusk { right: 12px; }
-.pf-compare-handle {
-  position: absolute;
-  top: 0; bottom: 0;
-  left: 50%;
-  width: 2px;
-  margin-left: -1px;
-  background: var(--white);
-  z-index: 4;
-  cursor: ew-resize;
-}
-.pf-compare-handle span {
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  width: 40px; height: 40px;
-  border-radius: 50%;
-  background: var(--white);
-  box-shadow: 0 4px 16px rgba(11,19,32,.35);
-}
-.pf-compare-handle span::before,
-.pf-compare-handle span::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: 8px; height: 8px;
-  border-top: 2px solid var(--navy-900);
-  border-right: 2px solid var(--navy-900);
-}
-.pf-compare-handle span::before { left: 9px; transform: translateY(-50%) rotate(-135deg); }
-.pf-compare-handle span::after { right: 9px; transform: translateY(-50%) rotate(45deg); }
+.pf-hero-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 420ms var(--ease); }
+.pf-hero-frame:hover .pf-hero-img { transform: scale(1.035); }
 
 /* ---------- Video ---------- */
 .pf-video-tabs {
@@ -602,7 +554,7 @@
   .pf-home { grid-template-columns: 1fr; }
   .pf-video-panel { grid-template-columns: 1fr; }
   .pf-video-tabs { grid-template-columns: repeat(2, 1fr); }
-  .pf-compare { grid-template-columns: 1fr; }
+  .pf-hero { grid-template-columns: 1fr; }
   .pf-brand-grid { grid-template-columns: 1fr; }
   .pf-gallery { grid-template-columns: repeat(2, 1fr); }
 }

@@ -279,30 +279,6 @@
     });
   });
 
-  /* ---------- Day vs twilight compare ---------- */
-  const frame = document.getElementById("compareFrame");
-  const handle = document.getElementById("compareHandle");
-  const duskImg = frame.querySelector(".pf-compare-img--dusk");
-  const setCompare = (pct) => {
-    const clamped = Math.max(0, Math.min(100, pct));
-    duskImg.style.clipPath = `inset(0 0 0 ${clamped}%)`;
-    handle.style.left = clamped + "%";
-    handle.setAttribute("aria-valuenow", Math.round(clamped));
-  };
-  const compareFromEvent = (e) => {
-    const rect = frame.getBoundingClientRect();
-    setCompare(((e.clientX - rect.left) / rect.width) * 100);
-  };
-  let comparing = false;
-  frame.addEventListener("pointerdown", (e) => { comparing = true; frame.setPointerCapture(e.pointerId); compareFromEvent(e); });
-  frame.addEventListener("pointermove", (e) => { if (comparing) compareFromEvent(e); });
-  frame.addEventListener("pointerup", () => { comparing = false; });
-  handle.addEventListener("keydown", (e) => {
-    const now = Number(handle.getAttribute("aria-valuenow"));
-    if (e.key === "ArrowLeft") { setCompare(now - 4); e.preventDefault(); }
-    if (e.key === "ArrowRight") { setCompare(now + 4); e.preventDefault(); }
-  });
-
   /* ---------- Video tabs ---------- */
   const videoTabs = document.getElementById("videoTabs");
   const videoPanel = document.getElementById("videoPanel");
