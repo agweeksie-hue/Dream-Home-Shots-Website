@@ -204,6 +204,7 @@
   const openVideobox = (home, trigger) => {
     vbReturnFocus = trigger || null;
     vbVideo.src = home.video.src;
+    vbVideo.volume = 1 / 3;
     // Paused on the first frame (no poster): nudge to 0.1s once
     // metadata loads so the opening frame paints.
     vbVideo.addEventListener("loadedmetadata", () => { vbVideo.currentTime = 0.1; }, { once: true });
