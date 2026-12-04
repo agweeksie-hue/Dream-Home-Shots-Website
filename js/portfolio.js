@@ -10,10 +10,9 @@
   const IMG = "assets/images/";
 
   /* ---------- Featured homes ----------
-     353 Pool St and 33 Log N Rock Rd use their own shoot files
-     (pulled from the Tonomo delivery folders, Dec 2026). The
-     third home still uses the site's existing real photos as
-     layout fill until its shoot files are swapped in. */
+     All three homes use their own shoot files, pulled from the
+     Tonomo delivery folders (Dec 2026): 353 Pool St, 33 Log N
+     Rock Rd, and 47 Warren Ln. */
   const HOMES = [
     {
       id: "pool", addr: "353 Pool St", town: "Biddeford, Maine",
@@ -57,22 +56,26 @@
       proof: "<b>1,908 Zillow views and 150 saves</b> in its first 54 days on market."
     },
     {
-      id: "walker", addr: "2 Walker Rd", town: "Kennebunk, Maine",
-      hero: IMG + "lineup-exterior-photography.jpg", heroPos: "50% 50%",
-      tags: ["Photos", "Drone", "Twilight"],
+      id: "warren", addr: "47 Warren Ln", town: "Litchfield, Maine",
+      hero: IMG + "warren-front.jpg", heroPos: "50% 50%",
+      tags: ["Highlight Video", "3D Tour", "Floor Plan"],
       gallery: [
-        { src: IMG + "lineup-exterior-photography.jpg", cap: "Front Exterior", pos: "50% 50%" },
-        { src: IMG + "lineup-interior-photography.jpg", cap: "Primary Suite", pos: "65% 45%" },
-        { src: IMG + "feature-real-estate-photography.png", cap: "Guest Bedroom", pos: "60% 50%" },
-        { src: IMG + "lineup-drone-photography.jpg", cap: "Drone — Setting", pos: "50% 40%" }
+        { src: IMG + "warren-front.jpg", cap: "Front Exterior", pos: "50% 50%" },
+        { src: IMG + "warren-kitchen.jpg", cap: "Kitchen", pos: "50% 50%" },
+        { src: IMG + "warren-living.jpg", cap: "Living Room", pos: "50% 50%" },
+        { src: IMG + "warren-drone.jpg", cap: "Drone", pos: "50% 50%" }
       ],
       deliv: [
         "Interior & exterior photos",
-        "Drone photo set — lake frontage",
-        "Twilight session",
-        "Floor plan — main level"
+        "Drone photos with lot lines",
+        "Property Highlight Video",
+        "3D virtual tour",
+        "2D floor plan"
       ],
-      proof: "<b>2,847 Zillow views</b> while pending — drone and twilight frames led the listing gallery."
+      video: { src: "assets/video/warren-highlight.mp4", label: "Property Highlight Video" },
+      floorplan: IMG + "warren-floorplan.jpg",
+      tour: "https://mls.ricoh360.com/dacc49f6-389a-46d8-bb0f-f828ac9a10b2",
+      proof: "<b>Pending in under three weeks</b> at $849,900."
     }
   ];
 
