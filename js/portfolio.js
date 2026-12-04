@@ -106,7 +106,11 @@
     { src: IMG + "gal-warren-aerial.jpg", cat: "drone", catLabel: "Drone", room: "Aerial — Lakefront", pos: "50% 50%" },
     { src: IMG + "gal-pool-aerial2.jpg", cat: "drone", catLabel: "Drone", room: "Aerial — House & Lawn", pos: "50% 50%" },
     { src: IMG + "gal-lognrock-aerial.jpg", cat: "drone", catLabel: "Drone", room: "Aerial — Wooded Lot", pos: "50% 50%" },
-    { src: IMG + "lineup-twilight-photography.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight Exterior", pos: "50% 50%" }
+    { src: IMG + "lineup-twilight-photography.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight Exterior", pos: "50% 50%" },
+    { src: IMG + "gal-longbeach-twilight-front.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight Exterior", pos: "50% 50%" },
+    { src: IMG + "gal-longbeach-twilight-side.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight Exterior", pos: "50% 50%" },
+    { src: IMG + "gal-longbeach-twilight-coast.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight Aerial — Coast", pos: "50% 50%" },
+    { src: IMG + "gal-longbeach-twilight-aerial.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight Aerial", pos: "50% 50%" }
   ];
 
   /* ---------- Video types ---------- */
