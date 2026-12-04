@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/portfolio.css">
 </head>
 <body>
 
@@ -53,131 +54,292 @@
     <div class="portfolio-hero-content portfolio-hero-content--work">
       <p class="eyebrow">Portfolio</p>
       <h1 class="section-title portfolio-hero-title">The Work.</h1>
+      <p class="portfolio-hero-sub">One page, everything we deliver — photos inside and out, drone, twilight, three kinds of listing video, floor plans, and 3D tours — plus branding films for agents and local businesses. Pick a home below, or jump straight to the work you want to see.</p>
 
-      <nav class="portfolio-filter-tabs" aria-label="Filter portfolio">
-        <a href="#photography" data-filter="all" class="is-active">All</a>
-        <a href="#photography" data-filter="photography">Photos</a>
-        <a href="#drone" data-filter="drone">Drone</a>
-        <a href="#video" data-filter="video">Video</a>
-        <a href="#floor-plans" data-filter="floor-plans">Floor Plans</a>
-        <a href="#tours" data-filter="tours">3D Tours</a>
+      <nav class="pf-jumpnav" aria-label="Jump to a section">
+        <a href="#featured-homes">Featured Homes</a>
+        <a href="#photos">Photos</a>
+        <a href="#video">Video</a>
+        <a href="#floor-plans">Floor Plans</a>
+        <a href="#tours">3D Tours</a>
+        <a href="#branding">Branding</a>
       </nav>
+
+      <dl class="pf-hero-stats" aria-label="What is on this page">
+        <div><dt>Featured homes</dt><dd>3</dd></div>
+        <div><dt>Photos</dt><dd>12</dd></div>
+        <div><dt>Video</dt><dd>3 types</dd></div>
+        <div><dt>Floor plans</dt><dd>2 levels</dd></div>
+        <div><dt>3D tours</dt><dd>4 rooms</dd></div>
+        <div><dt>Branding</dt><dd>2 types</dd></div>
+      </dl>
     </div>
   </section>
 
-  <!-- ============ PHOTOGRAPHY ============ -->
-  <section class="portfolio-category" id="photography" data-category="photography" aria-labelledby="photography-heading">
-    <div class="portfolio-category-inner">
-      <div class="portfolio-category-head reveal">
-        <h2 class="section-title center" id="photography-heading">Photos Inside and Out</h2>
-        <p class="portfolio-category-desc">We photograph every room inside. We photograph the outside too. Your home will look its best.</p>
-        <a class="btn btn-outline" href="https://portal.dreamhomeshots.com/book/primary" target="_blank" rel="noopener">Book Photography</a>
+  <!-- ============ 1 · FEATURED HOMES ============ -->
+  <section class="pf-section" id="featured-homes" aria-labelledby="featured-heading">
+    <div class="pf-inner">
+      <div class="pf-head reveal">
+        <p class="eyebrow"><span class="pf-num">1</span> Featured Homes</p>
+        <h2 class="section-title" id="featured-heading">Every shoot gets a page like the one below: one home, all of its media in one place.</h2>
+        <p class="pf-lede">Pick a home to see how its photos, video, floor plan, and tour are packaged together. The addresses and view counts are real.</p>
       </div>
-      <div class="portfolio-grid reveal-group">
-        <!-- PLACEHOLDER: swap each tile's background with a real listing photo -->
-        <div class="portfolio-tile ph-a reveal"><span class="portfolio-tile-caption">Living Room</span></div>
-        <div class="portfolio-tile ph-b reveal"><span class="portfolio-tile-caption">Primary Bedroom</span></div>
-        <div class="portfolio-tile ph-a reveal"><span class="portfolio-tile-caption">Kitchen</span></div>
-        <div class="portfolio-tile ph-b reveal"><span class="portfolio-tile-caption">Exterior Front</span></div>
-        <div class="portfolio-tile ph-a reveal"><span class="portfolio-tile-caption">Backyard</span></div>
-        <div class="portfolio-tile ph-b reveal"><span class="portfolio-tile-caption">Bathroom</span></div>
-      </div>
+
+      <div class="pf-home-switcher reveal" role="tablist" aria-label="Choose a featured home" id="homeSwitcher"></div>
+
+      <div class="pf-home reveal" id="homePanel" aria-live="polite"></div>
     </div>
   </section>
 
-  <!-- ============ DRONE ============ -->
-  <section class="portfolio-category portfolio-category--alt" id="drone" data-category="drone" aria-labelledby="drone-heading">
-    <div class="portfolio-category-inner">
-      <div class="portfolio-category-head reveal">
-        <h2 class="section-title center" id="drone-heading">Drone Photos From Above</h2>
-        <p class="portfolio-category-desc">We fly a drone over the home. You see the yard, the water, and the land.</p>
-        <a class="btn btn-outline" href="https://portal.dreamhomeshots.com/book/primary" target="_blank" rel="noopener">Book Drone Photos</a>
+  <!-- ============ 2 · PHOTOS ============ -->
+  <section class="pf-section pf-section--alt" id="photos" aria-labelledby="photos-heading">
+    <div class="pf-inner">
+      <div class="pf-head reveal">
+        <p class="eyebrow"><span class="pf-num">2</span> Photos</p>
+        <h2 class="section-title" id="photos-heading">Filter by the shot type a buyer cares about.</h2>
+        <p class="pf-lede">Tap any photo to view it full-screen.</p>
       </div>
-      <div class="portfolio-grid reveal-group">
-        <!-- PLACEHOLDER: swap each tile's background with a real aerial photo -->
-        <div class="portfolio-tile ph-b reveal"><span class="portfolio-tile-caption">Aerial Front</span></div>
-        <div class="portfolio-tile ph-a reveal"><span class="portfolio-tile-caption">Lot Lines</span></div>
-        <div class="portfolio-tile ph-b reveal"><span class="portfolio-tile-caption">Waterfront View</span></div>
-        <div class="portfolio-tile ph-a reveal"><span class="portfolio-tile-caption">Neighborhood View</span></div>
-        <div class="portfolio-tile ph-b reveal"><span class="portfolio-tile-caption">Dusk Aerial</span></div>
-        <div class="portfolio-tile ph-a reveal"><span class="portfolio-tile-caption">Roofline Detail</span></div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ============ VIDEO ============ -->
-  <section class="portfolio-category" id="video" data-category="video" aria-labelledby="video-heading">
-    <div class="portfolio-category-inner">
-      <div class="portfolio-category-head reveal">
-        <h2 class="section-title center" id="video-heading">Videos That Show the Home</h2>
-        <p class="portfolio-category-desc">We make videos of the home. People can watch and see every room.</p>
-        <a class="btn btn-outline" href="https://portal.dreamhomeshots.com/book/primary" target="_blank" rel="noopener">Book Video</a>
+      <div class="pf-filters reveal" role="group" aria-label="Filter photos" id="photoFilters">
+        <button type="button" class="pf-chip is-active" data-filter="all">All photos</button>
+        <button type="button" class="pf-chip" data-filter="interior">Interiors</button>
+        <button type="button" class="pf-chip" data-filter="exterior">Exteriors</button>
+        <button type="button" class="pf-chip" data-filter="drone">Drone</button>
+        <button type="button" class="pf-chip" data-filter="twilight">Twilight</button>
       </div>
-      <div class="portfolio-grid reveal-group">
-        <!-- PLACEHOLDER: swap each tile's background for a poster frame, and wire up real video -->
-        <div class="portfolio-tile ph-c reveal">
-          <span class="portfolio-tile-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.4"/><path d="M10 8.3v7.4l6-3.7-6-3.7Z" fill="currentColor"/></svg></span>
-          <span class="portfolio-tile-caption">Walkthrough Tour</span>
+
+      <div class="pf-gallery reveal" id="photoGallery"></div>
+
+      <div class="pf-compare reveal">
+        <div class="pf-compare-copy">
+          <h3>Why twilight sells the click</h3>
+          <p>Same home, same angle — shot in daylight, then again at dusk with every light on. Drag the handle to compare. Twilight is the hero shot on the listing, the thumbnail on Zillow, and the first frame of the video.</p>
         </div>
-        <div class="portfolio-tile ph-c reveal">
-          <span class="portfolio-tile-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.4"/><path d="M10 8.3v7.4l6-3.7-6-3.7Z" fill="currentColor"/></svg></span>
-          <span class="portfolio-tile-caption">Vertical Reel</span>
-        </div>
-        <div class="portfolio-tile ph-c reveal">
-          <span class="portfolio-tile-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.4"/><path d="M10 8.3v7.4l6-3.7-6-3.7Z" fill="currentColor"/></svg></span>
-          <span class="portfolio-tile-caption">Twilight Video</span>
-        </div>
-        <div class="portfolio-tile ph-c reveal">
-          <span class="portfolio-tile-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.4"/><path d="M10 8.3v7.4l6-3.7-6-3.7Z" fill="currentColor"/></svg></span>
-          <span class="portfolio-tile-caption">Agent Intro</span>
-        </div>
-        <div class="portfolio-tile ph-c reveal">
-          <span class="portfolio-tile-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.4"/><path d="M10 8.3v7.4l6-3.7-6-3.7Z" fill="currentColor"/></svg></span>
-          <span class="portfolio-tile-caption">Neighborhood Feature</span>
-        </div>
-        <div class="portfolio-tile ph-c reveal">
-          <span class="portfolio-tile-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="currentColor" stroke-width="1.4"/><path d="M10 8.3v7.4l6-3.7-6-3.7Z" fill="currentColor"/></svg></span>
-          <span class="portfolio-tile-caption">Social Cutdown</span>
+        <div class="pf-compare-frame" id="compareFrame">
+          <img class="pf-compare-img pf-compare-img--day" src="assets/images/lineup-exterior-photography.jpg" alt="Home exterior in daylight">
+          <img class="pf-compare-img pf-compare-img--dusk" src="assets/images/lineup-twilight-photography.jpg" alt="Home exterior at twilight">
+          <span class="pf-compare-tag pf-compare-tag--day">Day</span>
+          <span class="pf-compare-tag pf-compare-tag--dusk">Twilight</span>
+          <div class="pf-compare-handle" id="compareHandle" role="slider" tabindex="0" aria-label="Compare day and twilight" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ FLOOR PLANS & 3D TOURS ============ -->
-  <section class="portfolio-category" id="floor-plans" data-category="floor-plans-tours" aria-labelledby="floor-plans-heading">
-    <div class="portfolio-category-inner">
-      <div class="portfolio-category-head reveal">
-        <p class="eyebrow center">Also Available</p>
-        <h2 class="section-title center" id="floor-plans-heading">Floor Plans &amp; 3D Tours</h2>
-        <p class="portfolio-category-desc">Two more ways to show off the home.</p>
+  <!-- ============ 3 · VIDEO ============ -->
+  <section class="pf-section" id="video" aria-labelledby="video-heading">
+    <div class="pf-inner">
+      <div class="pf-head reveal">
+        <p class="eyebrow"><span class="pf-num">3</span> Video</p>
+        <h2 class="section-title" id="video-heading">Three listing films, three different jobs — plus branding.</h2>
+        <p class="pf-lede">Pick a type to see what it includes, how it's shot, and where it gets posted.</p>
       </div>
-      <div class="dual-grid reveal-group">
-        <div class="dual-col" data-category="floor-plans">
-          <h3>Floor Plans</h3>
-          <p>A simple map of each room. Buyers see the layout fast.</p>
-          <div class="portfolio-grid dual-portfolio-grid">
-            <!-- PLACEHOLDER: swap each tile's background with a real floor plan render -->
-            <div class="portfolio-tile ph-a reveal"><span class="portfolio-tile-caption">Main Level</span></div>
-            <div class="portfolio-tile ph-b reveal"><span class="portfolio-tile-caption">Upper Level</span></div>
+
+      <div class="pf-video-tabs reveal" role="tablist" aria-label="Choose a video type" id="videoTabs"></div>
+      <div class="pf-video-panel reveal" id="videoPanel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ============ 4 · FLOOR PLANS ============ -->
+  <section class="pf-section pf-section--alt" id="floor-plans" aria-labelledby="floor-plans-heading">
+    <div class="pf-inner">
+      <div class="pf-head reveal">
+        <p class="eyebrow"><span class="pf-num">4</span> Floor Plans</p>
+        <h2 class="section-title" id="floor-plans-heading">Measured on site, delivered with the photos.</h2>
+        <p class="pf-lede">Buyers use the plan to answer the question photos can't: how does this home actually flow? Try the level switch, the measurement and furniture layers, and the 3D tilt.</p>
+      </div>
+
+      <div class="pf-plan reveal">
+        <div class="pf-plan-controls">
+          <div class="pf-control-group">
+            <span class="pf-control-label">Level</span>
+            <div class="pf-segmented" role="group" aria-label="Floor plan level" id="planLevel">
+              <button type="button" class="is-active" data-level="main">Main level</button>
+              <button type="button" data-level="upper">Upper level</button>
+            </div>
           </div>
-          <a class="lineup-link" href="https://portal.dreamhomeshots.com/book/primary" target="_blank" rel="noopener">Book Floor Plans &gt;</a>
-        </div>
-        <div class="dual-col" id="tours" data-category="tours">
-          <h3>3D Tours</h3>
-          <p>Walk through the home online. Anytime, from anywhere.</p>
-          <div class="portfolio-grid dual-portfolio-grid">
-            <!-- PLACEHOLDER: swap each tile's background with a real 3D tour screenshot -->
-            <div class="portfolio-tile ph-b reveal"><span class="portfolio-tile-caption">Dollhouse View</span></div>
-            <div class="portfolio-tile ph-a reveal"><span class="portfolio-tile-caption">Full Walkthrough</span></div>
+          <div class="pf-control-group">
+            <span class="pf-control-label">Layers</span>
+            <div class="pf-segmented" role="group" aria-label="Floor plan layers">
+              <button type="button" id="planMeasure" aria-pressed="true">Measurements</button>
+              <button type="button" id="planFurniture" aria-pressed="false">Furniture</button>
+            </div>
           </div>
-          <a class="lineup-link" href="https://portal.dreamhomeshots.com/book/primary" target="_blank" rel="noopener">Book a 3D Tour &gt;</a>
+          <div class="pf-control-group">
+            <span class="pf-control-label">View</span>
+            <div class="pf-segmented" role="group" aria-label="Floor plan view">
+              <button type="button" id="planTilt" aria-pressed="false">Tilt 3D</button>
+            </div>
+          </div>
+        </div>
+        <div class="pf-plan-stage" id="planStage">
+          <!-- SVG floor plans are drawn by js/portfolio.js -->
+          <div class="pf-plan-svg" id="planSvg" role="img" aria-label="Sample two-level floor plan"></div>
+        </div>
+        <p class="pf-plan-note">Sample plan shown. Your listing's CubiCasa plan drops into this same viewer.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5 · 3D TOURS ============ -->
+  <section class="pf-section" id="tours" aria-labelledby="tours-heading">
+    <div class="pf-inner">
+      <div class="pf-head reveal">
+        <p class="eyebrow"><span class="pf-num">5</span> 3D Virtual Tours</p>
+        <h2 class="section-title" id="tours-heading">Buyers walk the home from their couch.</h2>
+        <p class="pf-lede">Drag to look around, and tap a room name to move through the house.</p>
+      </div>
+
+      <div class="pf-tour reveal">
+        <div class="pf-tour-frame" id="tourFrame" tabindex="0" aria-label="Draggable 3D tour demo">
+          <div class="pf-tour-pano" id="tourPano"></div>
+          <button type="button" class="pf-tour-hotspot" id="tourHotspot" aria-label="Move to the next room"><span></span></button>
+          <span class="pf-tour-room" id="tourRoom">Living Room</span>
+        </div>
+        <div class="pf-tour-rooms" id="tourRooms" role="group" aria-label="Tour rooms"></div>
+        <p class="pf-tour-note">Drag the photo to look around · Works on the listing, Zillow &amp; Realtor.com</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6 · BRANDING ============ -->
+  <section class="pf-section pf-section--alt" id="branding" aria-labelledby="branding-heading">
+    <div class="pf-inner">
+      <div class="pf-head reveal">
+        <p class="eyebrow"><span class="pf-num">6</span> Branding Videos</p>
+        <h2 class="section-title" id="branding-heading">The same crew, pointed at people instead of houses.</h2>
+        <p class="pf-lede">For agents building a name — and for local businesses that want to look like the obvious choice in town.</p>
+      </div>
+
+      <div class="pf-brand-grid reveal-group">
+        <article class="pf-brand-card reveal">
+          <div class="pf-brand-media">
+            <video poster="assets/images/feature-agent-branding-poster.png" muted loop playsinline preload="metadata" class="feature-tile-video" aria-hidden="true">
+              <source src="assets/video/feature-agent-branding.webm" type="video/webm">
+              <source src="assets/video/feature-agent-branding.mp4" type="video/mp4">
+            </video>
+          </div>
+          <h3>Agent branding videos</h3>
+          <p>You, on camera, in your market — so sellers recognize you before the listing appointment, not during it.</p>
+          <ul class="pf-checklist">
+            <li>Agent intro &amp; outro for listing videos</li>
+            <li>"Just listed / just sold" walk-and-talks</li>
+            <li>Neighborhood and community features</li>
+            <li>Vertical cuts for Reels &amp; TikTok</li>
+          </ul>
+        </article>
+
+        <article class="pf-brand-card reveal">
+          <div class="pf-brand-media">
+            <img src="assets/images/range-luxury-estate.jpg" alt="Local business exterior shot at golden hour" loading="lazy">
+          </div>
+          <h3>Small business branding</h3>
+          <p>Cafés, shops, gyms, trades — a short film that shows what it feels like to walk in, made for your website and socials.</p>
+          <ul class="pf-checklist">
+            <li>60–90 second brand story film</li>
+            <li>Owner interview, shot on site</li>
+            <li>Drone exterior of the location</li>
+            <li>Short vertical clips for ongoing posts</li>
+          </ul>
+        </article>
+      </div>
+
+      <h3 class="pf-subhead reveal">Hear it from agents we shoot for</h3>
+      <div class="reel-row reveal-group">
+        <div class="reel-item reveal">
+          <article class="reel-card">
+            <div class="reel-media">
+              <video class="reel-video" poster="assets/images/reel-1-bailey-testimonial-poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true">
+                <source src="assets/video/reel-1-bailey-testimonial.webm" type="video/webm">
+                <source src="assets/video/reel-1-bailey-testimonial.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="reel-play-indicator" aria-hidden="true">
+              <svg class="icon-play" width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7L8 5Z" fill="currentColor"/></svg>
+              <svg class="icon-pause" width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+            </div>
+            <div class="reel-volume-control is-muted">
+              <button class="reel-volume-toggle" aria-label="Unmute">
+                <svg class="icon-muted" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M17 9l4 4m0-4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <svg class="icon-unmuted" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </button>
+              <input class="reel-volume" type="range" min="0" max="1" step="0.01" value="0" aria-label="Volume">
+            </div>
+          </article>
+          <p class="reel-name">Hear from Bailey</p>
+        </div>
+        <div class="reel-item reveal">
+          <article class="reel-card">
+            <div class="reel-media">
+              <video class="reel-video" poster="assets/images/reel-2-jordan-testimonial-poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true">
+                <source src="assets/video/reel-2-jordan-testimonial.webm" type="video/webm">
+                <source src="assets/video/reel-2-jordan-testimonial.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="reel-play-indicator" aria-hidden="true">
+              <svg class="icon-play" width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7L8 5Z" fill="currentColor"/></svg>
+              <svg class="icon-pause" width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+            </div>
+            <div class="reel-volume-control is-muted">
+              <button class="reel-volume-toggle" aria-label="Unmute">
+                <svg class="icon-muted" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M17 9l4 4m0-4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <svg class="icon-unmuted" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </button>
+              <input class="reel-volume" type="range" min="0" max="1" step="0.01" value="0" aria-label="Volume">
+            </div>
+          </article>
+          <p class="reel-name">Hear from Jordan</p>
+        </div>
+        <div class="reel-item reveal">
+          <article class="reel-card">
+            <div class="reel-media">
+              <video class="reel-video" poster="assets/images/reel-3-kevin-testimonial-poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true">
+                <source src="assets/video/reel-3-kevin-testimonial.webm" type="video/webm">
+                <source src="assets/video/reel-3-kevin-testimonial.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="reel-play-indicator" aria-hidden="true">
+              <svg class="icon-play" width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7L8 5Z" fill="currentColor"/></svg>
+              <svg class="icon-pause" width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+            </div>
+            <div class="reel-volume-control is-muted">
+              <button class="reel-volume-toggle" aria-label="Unmute">
+                <svg class="icon-muted" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M17 9l4 4m0-4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <svg class="icon-unmuted" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </button>
+              <input class="reel-volume" type="range" min="0" max="1" step="0.01" value="0" aria-label="Volume">
+            </div>
+          </article>
+          <p class="reel-name">Hear from Kevin</p>
+        </div>
+        <div class="reel-item reveal">
+          <article class="reel-card">
+            <div class="reel-media">
+              <video class="reel-video" poster="assets/images/reel-4-adam-testimonial-poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true">
+                <source src="assets/video/reel-4-adam-testimonial.webm" type="video/webm">
+                <source src="assets/video/reel-4-adam-testimonial.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="reel-play-indicator" aria-hidden="true">
+              <svg class="icon-play" width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M8 5v14l11-7L8 5Z" fill="currentColor"/></svg>
+              <svg class="icon-pause" width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+            </div>
+            <div class="reel-volume-control is-muted">
+              <button class="reel-volume-toggle" aria-label="Unmute">
+                <svg class="icon-muted" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M17 9l4 4m0-4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <svg class="icon-unmuted" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </button>
+              <input class="reel-volume" type="range" min="0" max="1" step="0.01" value="0" aria-label="Volume">
+            </div>
+          </article>
+          <p class="reel-name">Hear from Adam</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ============ INLINE CTA ============ -->
-  <section class="inline-cta reveal" data-category="cta">
+  <section class="inline-cta reveal">
     <h2>Want it all in one shoot?</h2>
     <p>Book once. Get photos, drone, video, and more.</p>
     <a class="btn btn-solid" href="https://portal.dreamhomeshots.com/book/primary" target="_blank" rel="noopener">See Pricing</a>
@@ -283,6 +445,18 @@
   </div>
 </footer>
 
+<!-- Lightbox (shared by featured homes + photo gallery) -->
+<div class="pf-lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button type="button" class="pf-lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+  <button type="button" class="pf-lightbox-nav pf-lightbox-prev" id="lightboxPrev" aria-label="Previous photo">‹</button>
+  <figure class="pf-lightbox-figure">
+    <img id="lightboxImg" src="" alt="">
+    <figcaption id="lightboxCaption"></figcaption>
+  </figure>
+  <button type="button" class="pf-lightbox-nav pf-lightbox-next" id="lightboxNext" aria-label="Next photo">›</button>
+</div>
+
 <script src="js/main.js"></script>
+<script src="js/portfolio.js"></script>
 </body>
 </html>

@@ -1,0 +1,500 @@
+/* ============================================================
+   Portfolio page interactions.
+   DATA below is the only thing to edit when real per-home
+   shoot photos are ready: swap each "src" for the real file
+   path and the galleries rebuild themselves.
+   ============================================================ */
+(() => {
+  "use strict";
+
+  const IMG = "assets/images/";
+
+  /* ---------- Featured homes ----------
+     Addresses, delivered lists and Zillow view/save counts are
+     real (Dec 2026 analysis). Frames currently use the site's
+     existing real photos as layout fill — swap in each home's
+     own shoot files when ready. */
+  const HOMES = [
+    {
+      id: "denise", addr: "10 Denise St", town: "Portsmouth, New Hampshire",
+      hero: IMG + "lineup-twilight-photography.jpg", heroPos: "50% 50%",
+      tags: ["Twilight", "Premium Video", "3D Tour"],
+      gallery: [
+        { src: IMG + "lineup-twilight-photography.jpg", cap: "Twilight", pos: "50% 50%" },
+        { src: IMG + "lineup-interior-photography.jpg", cap: "Living Room", pos: "50% 50%" },
+        { src: IMG + "feature-real-estate-photography.png", cap: "Kitchen", pos: "50% 45%" },
+        { src: IMG + "lineup-drone-photography.jpg", cap: "Drone", pos: "50% 50%" }
+      ],
+      deliv: [
+        "Interior & exterior photos — 42 delivered",
+        "Premium Video with twilight finale",
+        "Drone photo set — lot & coastline",
+        "Floor plan — main + upper level",
+        "3D virtual tour"
+      ],
+      proof: "Our most-viewed listing on Zillow: <b>4,368 views and 293 saves</b> in its first 12 days on market."
+    },
+    {
+      id: "saco", addr: "342 Main St", town: "Saco, Maine",
+      hero: IMG + "range-luxury-estate.jpg", heroPos: "50% 55%",
+      tags: ["Drone", "Highlight Video", "Floor Plan"],
+      gallery: [
+        { src: IMG + "range-luxury-estate.jpg", cap: "Rear Exterior", pos: "50% 55%" },
+        { src: IMG + "lineup-interior-photography.jpg", cap: "Family Room", pos: "35% 50%" },
+        { src: IMG + "feature-real-estate-photography.png", cap: "Kitchen", pos: "40% 50%" },
+        { src: IMG + "lineup-exterior-photography.jpg", cap: "Front Exterior", pos: "50% 50%" }
+      ],
+      deliv: [
+        "Interior & exterior photos — 38 delivered",
+        "Property Highlight Video",
+        "Drone photo & video set",
+        "Floor plan — main + upper level"
+      ],
+      proof: "The most-saved listing in our recent Zillow analysis: <b>3,843 views and 355 saves</b> while pending."
+    },
+    {
+      id: "walker", addr: "2 Walker Rd", town: "Kennebunk, Maine",
+      hero: IMG + "lineup-exterior-photography.jpg", heroPos: "50% 50%",
+      tags: ["Photos", "Drone", "Twilight"],
+      gallery: [
+        { src: IMG + "lineup-exterior-photography.jpg", cap: "Front Exterior", pos: "50% 50%" },
+        { src: IMG + "lineup-interior-photography.jpg", cap: "Primary Suite", pos: "65% 45%" },
+        { src: IMG + "feature-real-estate-photography.png", cap: "Guest Bedroom", pos: "60% 50%" },
+        { src: IMG + "lineup-drone-photography.jpg", cap: "Drone — Setting", pos: "50% 40%" }
+      ],
+      deliv: [
+        "Interior & exterior photos — 45 delivered",
+        "Drone photo set — lake frontage",
+        "Twilight session",
+        "Floor plan — main level"
+      ],
+      proof: "<b>2,847 Zillow views</b> while pending — drone and twilight frames led the listing gallery."
+    }
+  ];
+
+  /* ---------- Photo gallery ---------- */
+  const PHOTOS = [
+    { src: IMG + "lineup-interior-photography.jpg", cat: "interior", catLabel: "Interior", room: "Living Room", pos: "50% 50%" },
+    { src: IMG + "lineup-interior-photography.jpg", cat: "interior", catLabel: "Interior", room: "Kitchen", pos: "18% 62%" },
+    { src: IMG + "feature-real-estate-photography.png", cat: "interior", catLabel: "Interior", room: "Primary Suite", pos: "50% 40%" },
+    { src: IMG + "lineup-interior-photography.jpg", cat: "interior", catLabel: "Interior", room: "Family Room", pos: "82% 42%" },
+    { src: IMG + "lineup-exterior-photography.jpg", cat: "exterior", catLabel: "Exterior", room: "Front Exterior", pos: "50% 50%" },
+    { src: IMG + "range-luxury-estate.jpg", cat: "exterior", catLabel: "Exterior", room: "Rear + Yard", pos: "50% 60%" },
+    { src: IMG + "range-fixer-upper.jpg", cat: "exterior", catLabel: "Exterior", room: "Fixer-Upper", pos: "50% 50%" },
+    { src: IMG + "lineup-drone-photography.jpg", cat: "drone", catLabel: "Drone", room: "Aerial — Lot & Setting", pos: "50% 50%" },
+    { src: IMG + "lineup-drone-photography.jpg", cat: "drone", catLabel: "Drone", room: "Neighborhood", pos: "30% 30%" },
+    { src: IMG + "lineup-twilight-photography.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight Exterior", pos: "50% 50%" },
+    { src: IMG + "lineup-twilight-photography.jpg", cat: "twilight", catLabel: "Twilight", room: "Dusk — Lights On", pos: "72% 62%" },
+    { src: IMG + "feature-real-estate-photography.png", cat: "interior", catLabel: "Interior", room: "Dining", pos: "30% 62%" }
+  ];
+
+  /* ---------- Video types ---------- */
+  const REELS_URL = "https://www.instagram.com/dreamhomeshots/reels/";
+  const VIDEOS = {
+    highlight: {
+      tab: "Property Highlight", sub: "The standard listing film",
+      name: "Property Highlight Video",
+      desc: "A walk through the whole home in about a minute — paced for the MLS, Zillow, and social. The video most listings need, and the one buyers actually finish.",
+      player: { kind: "video", poster: IMG + "feature-real-estate-video-poster.jpg", webm: "assets/video/feature-real-estate-video.webm", mp4: "assets/video/feature-real-estate-video.mp4" },
+      shots: [
+        ["0:00", "Opening frame — best exterior or drone shot"],
+        ["0:10", "Living spaces — wide, bright, steady moves"],
+        ["0:30", "Kitchen & dining — the rooms that sell"],
+        ["0:50", "Primary suite & bath"],
+        ["1:05", "Yard, deck & setting — closing frame with address"]
+      ],
+      incl: ["Ground camera walkthrough", "Licensed music track", "Address & agent branding outro", "One revision round"],
+      fmt: ["16:9 — MLS & YouTube", "9:16 — Reels & TikTok"]
+    },
+    premium: {
+      tab: "Premium Video", sub: "Cinematic, with twilight",
+      name: "Premium Video",
+      desc: "The full production: drone woven through the interior story, detail shots, and a twilight finale. Built for higher-end listings — and for agents who want the listing to feel like an event.",
+      player: { kind: "link", poster: IMG + "lineup-twilight-photography.jpg", href: REELS_URL, label: "Watch Premium examples on Instagram" },
+      shots: [
+        ["0:00", "Drone cold open — coastline, lot, approach"],
+        ["0:20", "Cinematic interior pass — gimbal & detail shots"],
+        ["1:10", "Kitchen & living — lifestyle pacing"],
+        ["1:45", "Suites, baths & standout features"],
+        ["2:10", "Twilight finale — lights on, sky down"]
+      ],
+      incl: ["Everything in Property Highlight", "Drone footage woven in", "Twilight session included", "Agent intro / voiceover option", "AI social clips option"],
+      fmt: ["16:9 — MLS & YouTube", "9:16 — Reels & TikTok", "0:30 teaser cut"]
+    },
+    drone: {
+      tab: "Drone Video", sub: "The home in its setting",
+      name: "Drone Video",
+      desc: "Pure aerial: the lot lines, the water, the road in, the neighborhood. The fastest way to answer \u201Cwhere exactly is it?\u201D — and the scroll-stopper on every feed.",
+      player: { kind: "link", poster: IMG + "lineup-drone-photography.jpg", href: REELS_URL, label: "Watch drone films on Instagram" },
+      shots: [
+        ["0:00", "High establishing shot — the full property"],
+        ["0:12", "Orbit — every side of the home"],
+        ["0:28", "Top-down — lot, driveway, outbuildings"],
+        ["0:42", "Push-in — water, woods, neighborhood context"],
+        ["0:52", "Reveal & settle — closing frame"]
+      ],
+      incl: ["Licensed drone pilot, insured", "Lot-line context shots", "Licensed music track", "Stills pulled from the flight"],
+      fmt: ["16:9 — MLS & YouTube", "9:16 — Reels & TikTok"]
+    },
+    branding: {
+      tab: "Branding Video", sub: "Agents & small businesses",
+      name: "Branding Video",
+      desc: "You on camera, in your market or your shop — an intro, a walk-and-talk, a story. The asset that makes every future listing video (and every first meeting) easier.",
+      player: { kind: "video", poster: IMG + "feature-agent-branding-poster.png", webm: "assets/video/feature-agent-branding.webm", mp4: "assets/video/feature-agent-branding.mp4" },
+      shots: [
+        ["0:00", "Hook — you, on camera, first three seconds"],
+        ["0:15", "Intro — who you help and where"],
+        ["0:40", "On location — listing, neighborhood, or shop floor"],
+        ["1:05", "Proof — results, reviews, the work itself"],
+        ["1:20", "Close — name, market, call to action"]
+      ],
+      incl: ["On-camera coaching & scripting help", "B-roll of your market or business", "Drone exterior of the location", "Vertical cuts for Reels & TikTok"],
+      fmt: ["16:9 — Website & YouTube", "9:16 — Reels & TikTok", "Square — feed posts"]
+    }
+  };
+
+  /* ---------- Lightbox (shared) ---------- */
+  const lightbox = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lightboxImg");
+  const lbCap = document.getElementById("lightboxCaption");
+  let lbList = [], lbIndex = 0, lbReturnFocus = null;
+
+  const openLightbox = (list, index, trigger) => {
+    lbList = list; lbIndex = index; lbReturnFocus = trigger || null;
+    renderLightbox();
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+    document.getElementById("lightboxClose").focus();
+  };
+  const renderLightbox = () => {
+    const item = lbList[lbIndex];
+    lbImg.src = item.src;
+    lbImg.alt = item.cap || "";
+    lbCap.textContent = `${item.cap || ""} · ${lbIndex + 1} of ${lbList.length}`;
+  };
+  const stepLightbox = (dir) => {
+    lbIndex = (lbIndex + dir + lbList.length) % lbList.length;
+    renderLightbox();
+  };
+  const closeLightbox = () => {
+    lightbox.hidden = true;
+    document.body.style.overflow = "";
+    if (lbReturnFocus) lbReturnFocus.focus();
+  };
+  document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+  document.getElementById("lightboxPrev").addEventListener("click", () => stepLightbox(-1));
+  document.getElementById("lightboxNext").addEventListener("click", () => stepLightbox(1));
+  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener("keydown", (e) => {
+    if (lightbox.hidden) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") stepLightbox(-1);
+    if (e.key === "ArrowRight") stepLightbox(1);
+  });
+
+  /* ---------- Featured homes ---------- */
+  const switcher = document.getElementById("homeSwitcher");
+  const panel = document.getElementById("homePanel");
+
+  const renderHome = (home) => {
+    panel.innerHTML = `
+      <div class="pf-home-media">
+        <div class="pf-home-hero">
+          <img src="${home.hero}" alt="${home.addr}, ${home.town}" style="object-position:${home.heroPos}">
+          <div class="pf-home-badge">
+            <h3>${home.addr}</h3>
+            <p>${home.town}</p>
+          </div>
+        </div>
+        <div class="pf-home-thumbs">
+          ${home.gallery.map((g, i) => `
+            <button type="button" class="pf-thumb" data-thumb="${i}" aria-label="View ${g.cap} photo of ${home.addr}">
+              <img src="${g.src}" alt="${g.cap} — ${home.addr}" style="object-position:${g.pos}" loading="lazy">
+              <span>${g.cap}</span>
+            </button>`).join("")}
+        </div>
+      </div>
+      <aside class="pf-home-side">
+        <div class="pf-home-tags">${home.tags.map((t) => `<span class="pf-tag">${t}</span>`).join("")}</div>
+        <h4>Delivered for this home</h4>
+        <ul class="pf-checklist">${home.deliv.map((d) => `<li>${d}</li>`).join("")}</ul>
+        <div class="pf-home-actions">
+          <a class="btn btn-solid" href="#video">Watch the video</a>
+          <a class="btn btn-outline" href="#floor-plans">View the floor plan</a>
+          <a class="btn btn-outline" href="#tours">Launch the 3D tour</a>
+        </div>
+        <p class="pf-home-proof">${home.proof}</p>
+      </aside>`;
+    panel.querySelectorAll("[data-thumb]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openLightbox(home.gallery.map((g) => ({ src: g.src, cap: `${g.cap} · ${home.addr}` })), Number(btn.dataset.thumb), btn);
+      });
+    });
+  };
+
+  HOMES.forEach((home, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pf-home-btn" + (i === 0 ? " is-active" : "");
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    btn.innerHTML = `${home.addr}<small>${home.town}</small>`;
+    btn.addEventListener("click", () => {
+      switcher.querySelectorAll(".pf-home-btn").forEach((b) => {
+        b.classList.toggle("is-active", b === btn);
+        b.setAttribute("aria-selected", b === btn ? "true" : "false");
+      });
+      renderHome(home);
+    });
+    switcher.appendChild(btn);
+  });
+  renderHome(HOMES[0]);
+
+  /* ---------- Photo gallery ---------- */
+  const gallery = document.getElementById("photoGallery");
+  PHOTOS.forEach((photo, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pf-photo";
+    btn.dataset.cat = photo.cat;
+    btn.setAttribute("aria-label", `View ${photo.room} photo full-screen`);
+    btn.innerHTML = `
+      <img src="${photo.src}" alt="${photo.room}" style="object-position:${photo.pos}" loading="lazy">
+      <span class="pf-photo-cap"><small>${photo.catLabel}</small>${photo.room}</span>`;
+    btn.addEventListener("click", () => {
+      const visible = PHOTOS.filter((p) => currentFilter === "all" || p.cat === currentFilter);
+      openLightbox(visible.map((p) => ({ src: p.src, cap: `${p.room} · ${p.catLabel}` })), visible.indexOf(photo), btn);
+    });
+    gallery.appendChild(btn);
+  });
+
+  let currentFilter = "all";
+  document.querySelectorAll("#photoFilters .pf-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      currentFilter = chip.dataset.filter;
+      document.querySelectorAll("#photoFilters .pf-chip").forEach((c) => c.classList.toggle("is-active", c === chip));
+      gallery.querySelectorAll(".pf-photo").forEach((el) => {
+        el.classList.toggle("is-hidden", currentFilter !== "all" && el.dataset.cat !== currentFilter);
+      });
+    });
+  });
+
+  /* ---------- Day vs twilight compare ---------- */
+  const frame = document.getElementById("compareFrame");
+  const handle = document.getElementById("compareHandle");
+  const duskImg = frame.querySelector(".pf-compare-img--dusk");
+  const setCompare = (pct) => {
+    const clamped = Math.max(0, Math.min(100, pct));
+    duskImg.style.clipPath = `inset(0 0 0 ${clamped}%)`;
+    handle.style.left = clamped + "%";
+    handle.setAttribute("aria-valuenow", Math.round(clamped));
+  };
+  const compareFromEvent = (e) => {
+    const rect = frame.getBoundingClientRect();
+    setCompare(((e.clientX - rect.left) / rect.width) * 100);
+  };
+  let comparing = false;
+  frame.addEventListener("pointerdown", (e) => { comparing = true; frame.setPointerCapture(e.pointerId); compareFromEvent(e); });
+  frame.addEventListener("pointermove", (e) => { if (comparing) compareFromEvent(e); });
+  frame.addEventListener("pointerup", () => { comparing = false; });
+  handle.addEventListener("keydown", (e) => {
+    const now = Number(handle.getAttribute("aria-valuenow"));
+    if (e.key === "ArrowLeft") { setCompare(now - 4); e.preventDefault(); }
+    if (e.key === "ArrowRight") { setCompare(now + 4); e.preventDefault(); }
+  });
+
+  /* ---------- Video tabs ---------- */
+  const videoTabs = document.getElementById("videoTabs");
+  const videoPanel = document.getElementById("videoPanel");
+
+  const renderVideo = (key) => {
+    const v = VIDEOS[key];
+    const player = v.player.kind === "video"
+      ? `<video controls preload="metadata" poster="${v.player.poster}">
+           <source src="${v.player.webm}" type="video/webm">
+           <source src="${v.player.mp4}" type="video/mp4">
+         </video>`
+      : `<a class="pf-video-posterlink" href="${v.player.href}" target="_blank" rel="noopener" aria-label="${v.player.label}">
+           <img src="${v.player.poster}" alt="${v.name} example frame">
+           <span class="pf-video-play"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z" fill="currentColor"/></svg></span>
+           <span class="pf-video-watchlabel">${v.player.label} ↗</span>
+         </a>`;
+    videoPanel.innerHTML = `
+      <div class="pf-video-player">${player}</div>
+      <div class="pf-video-info">
+        <p class="eyebrow">${v.sub}</p>
+        <h3>${v.name}</h3>
+        <p>${v.desc}</p>
+        <h4>What's included</h4>
+        <ul class="pf-checklist">${v.incl.map((x) => `<li>${x}</li>`).join("")}</ul>
+        <h4>Shot list</h4>
+        <ul class="pf-shotlist">${v.shots.map(([t, label]) => `<li><time>${t}</time><span>${label}</span></li>`).join("")}</ul>
+        <h4>Delivered as</h4>
+        <div class="pf-fmtlist">${v.fmt.map((f) => `<span class="pf-tag">${f}</span>`).join("")}</div>
+      </div>`;
+  };
+
+  Object.entries(VIDEOS).forEach(([key, v], i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pf-video-tab" + (i === 0 ? " is-active" : "");
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    btn.innerHTML = `<strong>${v.tab}</strong><small>${v.sub}</small>`;
+    btn.addEventListener("click", () => {
+      videoTabs.querySelectorAll(".pf-video-tab").forEach((b) => {
+        b.classList.toggle("is-active", b === btn);
+        b.setAttribute("aria-selected", b === btn ? "true" : "false");
+      });
+      renderVideo(key);
+    });
+    videoTabs.appendChild(btn);
+  });
+  renderVideo("highlight");
+
+  /* ---------- Floor plan viewer ---------- */
+  const planSvg = document.getElementById("planSvg");
+  const planState = { level: "main", measure: true, furniture: false };
+
+  const room = (x, y, w, h, name, dims, fill) => `
+    <g>
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="#0B1320" stroke-width="2"/>
+      <text x="${x + w / 2}" y="${y + h / 2 - 4}" text-anchor="middle" font-size="15" font-weight="600" fill="#0B1320" font-family="Inter, sans-serif">${name}</text>
+      <text class="plan-dims" x="${x + w / 2}" y="${y + h / 2 + 16}" text-anchor="middle" font-size="12" fill="#46658F" font-family="Inter, sans-serif">${dims}</text>
+    </g>`;
+  const furn = (x, y, w, h, rx = 3) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="#C6D3E4" stroke="#587AA8" stroke-width="1"/>`;
+
+  const PLANS = {
+    main: `
+      <svg viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="6" width="788" height="548" fill="#F7F8FA"/>
+        ${room(30, 30, 300, 210, "Living Room", "18' × 14'", "#F1F5FA")}
+        ${room(330, 30, 210, 210, "Kitchen", "14' × 12'", "#FFFFFF")}
+        ${room(540, 30, 230, 210, "Dining", "13' × 11'", "#F1F5FA")}
+        ${room(30, 240, 210, 150, "Foyer", "10' × 8'", "#FFFFFF")}
+        ${room(240, 240, 300, 150, "Primary Suite", "16' × 13'", "#F1F5FA")}
+        ${room(540, 240, 230, 150, "Bath", "9' × 6'", "#FFFFFF")}
+        ${room(30, 390, 300, 140, "Garage", "22' × 20'", "#EFF1F4")}
+        ${room(330, 390, 210, 140, "Bedroom", "12' × 11'", "#FFFFFF")}
+        ${room(540, 390, 230, 140, "Laundry", "8' × 6'", "#F1F5FA")}
+        <g class="plan-furniture">
+          ${furn(70, 60, 140, 45)}${furn(70, 150, 60, 60)}${furn(370, 50, 130, 24)}${furn(410, 130, 70, 45)}
+          ${furn(590, 90, 130, 70)}${furn(300, 270, 120, 70)}${furn(380, 420, 90, 60)}${furn(580, 260, 60, 40)}
+        </g>
+        <g class="plan-measure" font-family="Inter, sans-serif" font-size="12" fill="#46658F">
+          <line x1="30" y1="545" x2="770" y2="545" stroke="#46658F" stroke-width="1"/>
+          <text x="400" y="538" text-anchor="middle">52' overall</text>
+          <line x1="782" y1="30" x2="782" y2="530" stroke="#46658F" stroke-width="1"/>
+          <text x="776" y="285" text-anchor="middle" transform="rotate(-90 776 285)">38' overall</text>
+        </g>
+      </svg>`,
+    upper: `
+      <svg viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="6" width="788" height="548" fill="#F7F8FA"/>
+        ${room(30, 30, 320, 240, "Primary Suite", "17' × 14'", "#F1F5FA")}
+        ${room(350, 30, 200, 240, "Bath", "10' × 7'", "#FFFFFF")}
+        ${room(550, 30, 220, 240, "Office", "12' × 10'", "#F1F5FA")}
+        ${room(30, 270, 320, 260, "Bedroom 2", "13' × 12'", "#FFFFFF")}
+        ${room(350, 270, 200, 260, "Loft", "12' × 10'", "#F1F5FA")}
+        ${room(550, 270, 220, 260, "Bedroom 3", "12' × 11'", "#FFFFFF")}
+        <g class="plan-furniture">
+          ${furn(110, 70, 130, 75)}${furn(400, 60, 60, 45)}${furn(600, 60, 110, 40)}
+          ${furn(110, 320, 110, 65)}${furn(400, 320, 100, 45)}${furn(600, 320, 110, 65)}
+        </g>
+        <g class="plan-measure" font-family="Inter, sans-serif" font-size="12" fill="#46658F">
+          <line x1="30" y1="545" x2="770" y2="545" stroke="#46658F" stroke-width="1"/>
+          <text x="400" y="538" text-anchor="middle">52' overall</text>
+          <line x1="782" y1="30" x2="782" y2="530" stroke="#46658F" stroke-width="1"/>
+          <text x="776" y="285" text-anchor="middle" transform="rotate(-90 776 285)">38' overall</text>
+        </g>
+      </svg>`
+  };
+
+  const renderPlan = () => {
+    planSvg.innerHTML = PLANS[planState.level];
+    planSvg.querySelectorAll(".plan-dims, .plan-measure").forEach((el) => {
+      el.style.display = planState.measure ? "" : "none";
+    });
+    planSvg.querySelectorAll(".plan-furniture").forEach((el) => {
+      el.style.display = planState.furniture ? "" : "none";
+    });
+  };
+  document.querySelectorAll("#planLevel button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      planState.level = btn.dataset.level;
+      document.querySelectorAll("#planLevel button").forEach((b) => b.classList.toggle("is-active", b === btn));
+      renderPlan();
+    });
+  });
+  const measureBtn = document.getElementById("planMeasure");
+  measureBtn.addEventListener("click", () => {
+    planState.measure = !planState.measure;
+    measureBtn.setAttribute("aria-pressed", String(planState.measure));
+    renderPlan();
+  });
+  const furnitureBtn = document.getElementById("planFurniture");
+  furnitureBtn.addEventListener("click", () => {
+    planState.furniture = !planState.furniture;
+    furnitureBtn.setAttribute("aria-pressed", String(planState.furniture));
+    renderPlan();
+  });
+  const tiltBtn = document.getElementById("planTilt");
+  tiltBtn.addEventListener("click", () => {
+    const on = planSvg.classList.toggle("is-tilted");
+    tiltBtn.setAttribute("aria-pressed", String(on));
+  });
+  renderPlan();
+
+  /* ---------- 3D tour demo ---------- */
+  const TOUR_ROOMS = [
+    { name: "Living Room", img: IMG + "lineup-interior-photography.jpg" },
+    { name: "Front Exterior", img: IMG + "lineup-exterior-photography.jpg" },
+    { name: "Aerial View", img: IMG + "lineup-drone-photography.jpg" },
+    { name: "Twilight", img: IMG + "lineup-twilight-photography.jpg" }
+  ];
+  const tourFrame = document.getElementById("tourFrame");
+  const tourPano = document.getElementById("tourPano");
+  const tourRoomLabel = document.getElementById("tourRoom");
+  const tourRoomsEl = document.getElementById("tourRooms");
+  let tourIndex = 0, tourX = 50;
+
+  const renderTour = () => {
+    tourPano.style.backgroundImage = `url("${TOUR_ROOMS[tourIndex].img}")`;
+    tourPano.style.backgroundPosition = `${tourX}% 50%`;
+    tourRoomLabel.textContent = TOUR_ROOMS[tourIndex].name;
+    tourRoomsEl.querySelectorAll(".pf-chip").forEach((c, i) => c.classList.toggle("is-active", i === tourIndex));
+  };
+  TOUR_ROOMS.forEach((roomItem, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pf-chip";
+    btn.textContent = roomItem.name;
+    btn.addEventListener("click", () => { tourIndex = i; tourX = 50; renderTour(); });
+    tourRoomsEl.appendChild(btn);
+  });
+  document.getElementById("tourHotspot").addEventListener("click", () => {
+    tourIndex = (tourIndex + 1) % TOUR_ROOMS.length;
+    tourX = 50;
+    renderTour();
+  });
+  let dragging = false, dragStartX = 0, dragStartPos = 50;
+  tourFrame.addEventListener("pointerdown", (e) => {
+    if (e.target.closest(".pf-tour-hotspot")) return;
+    dragging = true;
+    dragStartX = e.clientX;
+    dragStartPos = tourX;
+    tourFrame.setPointerCapture(e.pointerId);
+  });
+  tourFrame.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const rect = tourFrame.getBoundingClientRect();
+    tourX = Math.max(0, Math.min(100, dragStartPos - ((e.clientX - dragStartX) / rect.width) * 100));
+    tourPano.style.backgroundPosition = `${tourX}% 50%`;
+  });
+  tourFrame.addEventListener("pointerup", () => { dragging = false; });
+  tourFrame.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { tourX = Math.max(0, tourX - 6); tourPano.style.backgroundPosition = `${tourX}% 50%`; e.preventDefault(); }
+    if (e.key === "ArrowRight") { tourX = Math.min(100, tourX + 6); tourPano.style.backgroundPosition = `${tourX}% 50%`; e.preventDefault(); }
+  });
+  renderTour();
+})();
