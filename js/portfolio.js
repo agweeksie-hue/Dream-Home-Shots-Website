@@ -10,10 +10,10 @@
   const IMG = "assets/images/";
 
   /* ---------- Featured homes ----------
-     353 Pool St uses its own shoot files (pulled from the
-     Tonomo delivery folders, Dec 2026). The other two homes
-     still use the site's existing real photos as layout fill
-     until their shoot files are swapped in. */
+     353 Pool St and 33 Log N Rock Rd use their own shoot files
+     (pulled from the Tonomo delivery folders, Dec 2026). The
+     third home still uses the site's existing real photos as
+     layout fill until its shoot files are swapped in. */
   const HOMES = [
     {
       id: "pool", addr: "353 Pool St", town: "Biddeford, Maine",
@@ -30,28 +30,30 @@
         "Premium Video",
         "3D Zillow Tour and Interactive Floor Plan"
       ],
-      video: { src: "assets/video/pool-353-premium.mp4" },
+      video: { src: "assets/video/pool-353-premium.mp4", label: "Premium Video" },
       tour: "https://www.zillow.com/view-imx/31fa315a-3437-4dcc-94f9-ccbf1af46222?setAttribution=mls&wl=true&initialViewType=pano&utm_source=dashboard",
       tourLabel: "Launch the Zillow tour",
       proof: "The full set for one listing: photos, drone, Premium Video, and the Zillow 3D tour with floor plan."
     },
     {
-      id: "saco", addr: "342 Main St", town: "Saco, Maine",
-      hero: IMG + "range-luxury-estate.jpg", heroPos: "50% 55%",
-      tags: ["Drone", "Highlight Video", "Floor Plan"],
+      id: "lognrock", addr: "33 Log N Rock Rd", town: "Eliot, Maine",
+      hero: IMG + "lognrock-front.jpg", heroPos: "50% 50%",
+      tags: ["Highlight Video", "Drone", "Floor Plan"],
       gallery: [
-        { src: IMG + "range-luxury-estate.jpg", cap: "Rear Exterior", pos: "50% 55%" },
-        { src: IMG + "lineup-interior-photography.jpg", cap: "Family Room", pos: "35% 50%" },
-        { src: IMG + "feature-real-estate-photography.png", cap: "Kitchen", pos: "40% 50%" },
-        { src: IMG + "lineup-exterior-photography.jpg", cap: "Front Exterior", pos: "50% 50%" }
+        { src: IMG + "lognrock-front.jpg", cap: "Front Exterior", pos: "50% 50%" },
+        { src: IMG + "lognrock-kitchen.jpg", cap: "Kitchen", pos: "50% 50%" },
+        { src: IMG + "lognrock-sunroom.jpg", cap: "Sun Room", pos: "50% 50%" },
+        { src: IMG + "lognrock-drone.jpg", cap: "Drone", pos: "50% 50%" }
       ],
       deliv: [
-        "Interior & exterior photos — 38 delivered",
+        "Interior & exterior photos — 69 delivered",
+        "Drone photo set",
         "Property Highlight Video",
-        "Drone photo & video set",
-        "Floor plan — main + upper level"
+        "2D floor plan"
       ],
-      proof: "The most-saved listing in our recent Zillow analysis: <b>3,843 views and 355 saves</b> while pending."
+      video: { src: "assets/video/lognrock-highlight.mp4", label: "Property Highlight Video" },
+      floorplan: IMG + "lognrock-floorplan.jpg",
+      proof: "<b>1,908 Zillow views and 150 saves</b> in its first 54 days on market."
     },
     {
       id: "walker", addr: "2 Walker Rd", town: "Kennebunk, Maine",
@@ -204,7 +206,7 @@
     // Paused on the first frame (no poster): nudge to 0.1s once
     // metadata loads so the opening frame paints.
     vbVideo.addEventListener("loadedmetadata", () => { vbVideo.currentTime = 0.1; }, { once: true });
-    vbCap.textContent = `${home.addr}, ${home.town} — Premium Video`;
+    vbCap.textContent = `${home.addr}, ${home.town} — ${home.video.label || "Premium Video"}`;
     videobox.hidden = false;
     document.body.style.overflow = "hidden";
     document.getElementById("videoboxClose").focus();
@@ -280,9 +282,11 @@
           ${home.video
             ? `<button type="button" class="btn btn-solid" data-watch>Watch the video</button>`
             : `<a class="btn btn-solid" href="#video">Watch the video</a>`}
-          ${home.tour
-            ? `<button type="button" class="btn btn-outline" data-tour>View the floor plan</button>`
-            : `<a class="btn btn-outline" href="#floor-plans">View the floor plan</a>`}
+          ${home.floorplan
+            ? `<button type="button" class="btn btn-outline" data-floorplan>View the floor plan</button>`
+            : home.tour
+              ? `<button type="button" class="btn btn-outline" data-tour>View the floor plan</button>`
+              : `<a class="btn btn-outline" href="#floor-plans">View the floor plan</a>`}
           ${home.tour
             ? `<button type="button" class="btn btn-outline" data-tour>${home.tourLabel || "Launch the 3D tour"}</button>`
             : `<a class="btn btn-outline" href="#tours">Launch the 3D tour</a>`}
@@ -301,6 +305,12 @@
     if (home.tour) {
       panel.querySelectorAll("[data-tour]").forEach((btn) => {
         btn.addEventListener("click", () => openTourbox(home, btn));
+      });
+    }
+    const fpBtn = panel.querySelector("[data-floorplan]");
+    if (fpBtn && home.floorplan) {
+      fpBtn.addEventListener("click", () => {
+        openLightbox([{ src: home.floorplan, cap: `Floor plan · ${home.addr}` }], 0, fpBtn);
       });
     }
   };
