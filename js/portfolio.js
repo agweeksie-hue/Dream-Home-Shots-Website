@@ -280,7 +280,9 @@
           ${home.video
             ? `<button type="button" class="btn btn-solid" data-watch>Watch the video</button>`
             : `<a class="btn btn-solid" href="#video">Watch the video</a>`}
-          <a class="btn btn-outline" href="#floor-plans">View the floor plan</a>
+          ${home.tour
+            ? `<button type="button" class="btn btn-outline" data-tour>View the floor plan</button>`
+            : `<a class="btn btn-outline" href="#floor-plans">View the floor plan</a>`}
           ${home.tour
             ? `<button type="button" class="btn btn-outline" data-tour>${home.tourLabel || "Launch the 3D tour"}</button>`
             : `<a class="btn btn-outline" href="#tours">Launch the 3D tour</a>`}
@@ -296,9 +298,10 @@
     if (watchBtn && home.video) {
       watchBtn.addEventListener("click", () => openVideobox(home, watchBtn));
     }
-    const tourBtn = panel.querySelector("[data-tour]");
-    if (tourBtn && home.tour) {
-      tourBtn.addEventListener("click", () => openTourbox(home, tourBtn));
+    if (home.tour) {
+      panel.querySelectorAll("[data-tour]").forEach((btn) => {
+        btn.addEventListener("click", () => openTourbox(home, btn));
+      });
     }
   };
 
