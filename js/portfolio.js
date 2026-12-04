@@ -26,7 +26,7 @@
         { src: IMG + "pool-353-drone.jpg", cap: "Drone", pos: "50% 50%" }
       ],
       deliv: [
-        "Interior, exterior & drone photos — 56 delivered",
+        "Interior, exterior & drone photos",
         "Premium Video",
         "3D Zillow Tour and Interactive Floor Plan"
       ],
@@ -46,13 +46,14 @@
         { src: IMG + "lognrock-drone.jpg", cap: "Drone", pos: "50% 50%" }
       ],
       deliv: [
-        "Interior & exterior photos — 69 delivered",
+        "Interior & exterior photos",
         "Drone photo set",
         "Property Highlight Video",
         "2D floor plan"
       ],
       video: { src: "assets/video/lognrock-highlight.mp4", label: "Property Highlight Video" },
       floorplan: IMG + "lognrock-floorplan.jpg",
+      hideTourButton: true,
       proof: "<b>1,908 Zillow views and 150 saves</b> in its first 54 days on market."
     },
     {
@@ -66,7 +67,7 @@
         { src: IMG + "lineup-drone-photography.jpg", cap: "Drone — Setting", pos: "50% 40%" }
       ],
       deliv: [
-        "Interior & exterior photos — 45 delivered",
+        "Interior & exterior photos",
         "Drone photo set — lake frontage",
         "Twilight session",
         "Floor plan — main level"
@@ -287,9 +288,11 @@
             : home.tour
               ? `<button type="button" class="btn btn-outline" data-tour>View the floor plan</button>`
               : `<a class="btn btn-outline" href="#floor-plans">View the floor plan</a>`}
-          ${home.tour
-            ? `<button type="button" class="btn btn-outline" data-tour>${home.tourLabel || "Launch the 3D tour"}</button>`
-            : `<a class="btn btn-outline" href="#tours">Launch the 3D tour</a>`}
+          ${home.hideTourButton
+            ? ""
+            : home.tour
+              ? `<button type="button" class="btn btn-outline" data-tour>${home.tourLabel || "Launch the 3D tour"}</button>`
+              : `<a class="btn btn-outline" href="#tours">Launch the 3D tour</a>`}
         </div>
         <p class="pf-home-proof">${home.proof}</p>
       </aside>`;
