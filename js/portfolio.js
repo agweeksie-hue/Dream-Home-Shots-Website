@@ -98,7 +98,10 @@
     { src: IMG + "gal-twilight-aldis-deck.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight — Back Deck", pos: "50% 50%" },
     { src: IMG + "gal-twilight-lakeshore.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight — Lakefront", pos: "50% 50%" },
     { src: IMG + "gal-twilight-lakeshore-dock.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight — Dock", pos: "50% 50%" },
-    { src: IMG + "gal-twilight-whitney-front.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight Exterior", pos: "50% 50%" }
+    { src: IMG + "gal-twilight-whitney-front.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight Exterior", pos: "50% 50%" },
+    { src: IMG + "gal-twilight-fortbaldwin-firepit.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight — Fire Pit", pos: "50% 50%" },
+    { src: IMG + "gal-twilight-fortbaldwin-dock.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight — Dock", pos: "50% 50%" },
+    { src: IMG + "gal-twilight-pinepoint-back.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight Exterior", pos: "50% 50%" }
   ];
 
   /* ---------- Video types ---------- */
