@@ -10,29 +10,29 @@
   const IMG = "assets/images/";
 
   /* ---------- Featured homes ----------
-     Addresses, delivered lists and Zillow view/save counts are
-     real (Dec 2026 analysis). Frames currently use the site's
-     existing real photos as layout fill — swap in each home's
-     own shoot files when ready. */
+     353 Pool St uses its own shoot files (pulled from the
+     Tonomo delivery folders, Dec 2026). The other two homes
+     still use the site's existing real photos as layout fill
+     until their shoot files are swapped in. */
   const HOMES = [
     {
-      id: "denise", addr: "10 Denise St", town: "Portsmouth, New Hampshire",
-      hero: IMG + "lineup-twilight-photography.jpg", heroPos: "50% 50%",
-      tags: ["Twilight", "Premium Video", "3D Tour"],
+      id: "pool", addr: "353 Pool St", town: "Biddeford, Maine",
+      hero: IMG + "pool-353-front.jpg", heroPos: "50% 50%",
+      tags: ["Premium Video", "3D Tour", "Floor Plan"],
       gallery: [
-        { src: IMG + "lineup-twilight-photography.jpg", cap: "Twilight", pos: "50% 50%" },
-        { src: IMG + "lineup-interior-photography.jpg", cap: "Living Room", pos: "50% 50%" },
-        { src: IMG + "feature-real-estate-photography.png", cap: "Kitchen", pos: "50% 45%" },
-        { src: IMG + "lineup-drone-photography.jpg", cap: "Drone", pos: "50% 50%" }
+        { src: IMG + "pool-353-front.jpg", cap: "Front Exterior", pos: "50% 50%" },
+        { src: IMG + "pool-353-kitchen.jpg", cap: "Kitchen", pos: "50% 50%" },
+        { src: IMG + "pool-353-bath.jpg", cap: "Primary Bath", pos: "50% 50%" },
+        { src: IMG + "pool-353-drone.jpg", cap: "Drone", pos: "50% 50%" }
       ],
       deliv: [
-        "Interior & exterior photos — 42 delivered",
-        "Premium Video with twilight finale",
-        "Drone photo set — lot & coastline",
-        "Floor plan — main + upper level",
-        "3D virtual tour"
+        "Interior, exterior & drone photos — 56 delivered",
+        "Premium Video",
+        "3D Zillow Tour",
+        "Interactive floor plan",
+        "Virtual staging"
       ],
-      proof: "Our most-viewed listing on Zillow: <b>4,368 views and 293 saves</b> in its first 12 days on market."
+      proof: "Three shoots for one listing: photos and drone, a Premium Video, then the 3D tour and interactive floor plan."
     },
     {
       id: "saco", addr: "342 Main St", town: "Saco, Maine",
