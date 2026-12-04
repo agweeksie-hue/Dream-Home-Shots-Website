@@ -28,9 +28,7 @@
       deliv: [
         "Interior, exterior & drone photos — 56 delivered",
         "Premium Video",
-        "3D Zillow Tour",
-        "Interactive floor plan",
-        "Virtual staging"
+        "3D Zillow Tour and Interactive Floor Plan"
       ],
       video: { src: "assets/video/pool-353-premium.mp4" },
       tour: "https://www.zillow.com/view-imx/31fa315a-3437-4dcc-94f9-ccbf1af46222?setAttribution=mls&wl=true&initialViewType=pano&utm_source=dashboard",
