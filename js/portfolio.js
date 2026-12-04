@@ -230,13 +230,11 @@
   const tourbox = document.getElementById("tourbox");
   const tbFrame = document.getElementById("tourboxFrame");
   const tbCap = document.getElementById("tourboxCaption");
-  const tbOpen = document.getElementById("tourboxOpen");
   let tbReturnFocus = null;
   const openTourbox = (home, trigger) => {
     tbReturnFocus = trigger || null;
     tbFrame.src = home.tour;
     tbCap.textContent = `${home.addr}, ${home.town} — 3D tour`;
-    tbOpen.href = home.tour;
     tourbox.hidden = false;
     document.body.style.overflow = "hidden";
     document.getElementById("tourboxClose").focus();

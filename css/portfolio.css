@@ -581,7 +581,6 @@
   background: var(--white);
 }
 .pf-tourbox-figure figcaption { color: var(--white); margin-top: 0.75rem; font-size: 0.95rem; }
-.pf-tourbox-figure figcaption a { color: var(--white); text-decoration: underline; }
 .pf-tourbox-close {
   position: absolute;
   top: 16px; right: 20px;
