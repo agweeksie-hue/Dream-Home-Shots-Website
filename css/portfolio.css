@@ -7,6 +7,12 @@
    ============================================================ */
 
 /* ---------- Hero additions ---------- */
+/* The site header is fixed (~76px tall), so the hero needs extra
+   top padding to clear it; the first section then sits closer
+   so the white gap under the hero matches the space above it. */
+.portfolio-hero { padding-top: var(--space-7); padding-bottom: var(--space-4); }
+#featured-homes { padding-top: var(--space-4); }
+
 .portfolio-hero .portfolio-hero-sub {
   color: var(--ink-soft);
   margin: var(--space-2) 0 0;
