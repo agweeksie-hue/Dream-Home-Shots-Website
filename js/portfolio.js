@@ -17,10 +17,10 @@
   const HOMES = [
     {
       id: "pool", addr: "353 Pool St", town: "Biddeford, Maine",
-      hero: IMG + "pool-353-front.jpg", heroPos: "50% 50%",
+      hero: IMG + "pool-353-front-005.jpg", heroPos: "50% 50%",
       tags: ["Premium Video", "3D Tour", "Floor Plan"],
       gallery: [
-        { src: IMG + "pool-353-front.jpg", cap: "Front Exterior", pos: "50% 50%" },
+        { src: IMG + "pool-353-front-005.jpg", cap: "Front Exterior", pos: "50% 50%" },
         { src: IMG + "pool-353-kitchen.jpg", cap: "Kitchen", pos: "50% 50%" },
         { src: IMG + "pool-353-bath.jpg", cap: "Primary Bath", pos: "50% 50%" },
         { src: IMG + "pool-353-drone.jpg", cap: "Drone", pos: "50% 50%" }
