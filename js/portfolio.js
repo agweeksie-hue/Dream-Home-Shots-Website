@@ -208,8 +208,6 @@
     videobox.hidden = false;
     document.body.style.overflow = "hidden";
     document.getElementById("videoboxClose").focus();
-    const p = vbVideo.play();
-    if (p && p.catch) p.catch(() => {});
   };
   const closeVideobox = () => {
     vbVideo.pause();
