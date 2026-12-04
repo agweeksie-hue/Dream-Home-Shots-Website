@@ -34,6 +34,7 @@
       ],
       video: { src: "assets/video/pool-353-premium.mp4", poster: IMG + "pool-353-front.jpg" },
       tour: "https://www.zillow.com/view-imx/31fa315a-3437-4dcc-94f9-ccbf1af46222?setAttribution=mls&wl=true&initialViewType=pano&utm_source=dashboard",
+      tourLabel: "Launch the Zillow tour",
       proof: "Three shoots for one listing: photos and drone, a Premium Video, then the 3D tour and interactive floor plan."
     },
     {
@@ -285,7 +286,7 @@
             : `<a class="btn btn-solid" href="#video">Watch the video</a>`}
           <a class="btn btn-outline" href="#floor-plans">View the floor plan</a>
           ${home.tour
-            ? `<button type="button" class="btn btn-outline" data-tour>Launch the 3D tour</button>`
+            ? `<button type="button" class="btn btn-outline" data-tour>${home.tourLabel || "Launch the 3D tour"}</button>`
             : `<a class="btn btn-outline" href="#tours">Launch the 3D tour</a>`}
         </div>
         <p class="pf-home-proof">${home.proof}</p>
