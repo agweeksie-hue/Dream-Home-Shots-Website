@@ -525,6 +525,39 @@
 .pf-lightbox-prev { left: 16px; }
 .pf-lightbox-next { right: 16px; }
 
+/* ---------- Video pop-up ---------- */
+.pf-videobox {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  background: rgba(11,19,32,.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+}
+.pf-videobox[hidden] { display: none; }
+.pf-videobox-figure { margin: 0; text-align: center; }
+.pf-videobox-figure video {
+  display: block;
+  margin: 0 auto;
+  max-width: 92vw;
+  max-height: 82vh;
+  border-radius: 4px;
+  background: var(--navy, #0B1320);
+}
+.pf-videobox-figure figcaption { color: var(--white); margin-top: 0.75rem; font-size: 0.95rem; }
+.pf-videobox-close {
+  position: absolute;
+  top: 16px; right: 20px;
+  background: none;
+  border: 0;
+  color: var(--white);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .pf-home { grid-template-columns: 1fr; }

@@ -32,6 +32,7 @@
         "Interactive floor plan",
         "Virtual staging"
       ],
+      video: { src: "assets/video/pool-353-premium.mp4", poster: IMG + "pool-353-front.jpg" },
       proof: "Three shoots for one listing: photos and drone, a Premium Video, then the 3D tour and interactive floor plan."
     },
     {
@@ -192,6 +193,37 @@
     if (e.key === "ArrowRight") stepLightbox(1);
   });
 
+  /* ---------- Video pop-up ---------- */
+  const videobox = document.getElementById("videobox");
+  const vbVideo = document.getElementById("videoboxVideo");
+  const vbCap = document.getElementById("videoboxCaption");
+  let vbReturnFocus = null;
+  const openVideobox = (home, trigger) => {
+    vbReturnFocus = trigger || null;
+    vbVideo.src = home.video.src;
+    vbVideo.poster = home.video.poster || "";
+    vbCap.textContent = `${home.addr}, ${home.town} — Premium Video`;
+    videobox.hidden = false;
+    document.body.style.overflow = "hidden";
+    document.getElementById("videoboxClose").focus();
+    const p = vbVideo.play();
+    if (p && p.catch) p.catch(() => {});
+  };
+  const closeVideobox = () => {
+    vbVideo.pause();
+    vbVideo.removeAttribute("src");
+    vbVideo.load();
+    videobox.hidden = true;
+    document.body.style.overflow = "";
+    if (vbReturnFocus) vbReturnFocus.focus();
+  };
+  document.getElementById("videoboxClose").addEventListener("click", closeVideobox);
+  videobox.addEventListener("click", (e) => { if (e.target === videobox) closeVideobox(); });
+  document.addEventListener("keydown", (e) => {
+    if (videobox.hidden) return;
+    if (e.key === "Escape") closeVideobox();
+  });
+
   /* ---------- Featured homes ---------- */
   const switcher = document.getElementById("homeSwitcher");
   const panel = document.getElementById("homePanel");
@@ -219,7 +251,9 @@
         <h4>Delivered for this home</h4>
         <ul class="pf-checklist">${home.deliv.map((d) => `<li>${d}</li>`).join("")}</ul>
         <div class="pf-home-actions">
-          <a class="btn btn-solid" href="#video">Watch the video</a>
+          ${home.video
+            ? `<button type="button" class="btn btn-solid" data-watch>Watch the video</button>`
+            : `<a class="btn btn-solid" href="#video">Watch the video</a>`}
           <a class="btn btn-outline" href="#floor-plans">View the floor plan</a>
           <a class="btn btn-outline" href="#tours">Launch the 3D tour</a>
         </div>
@@ -230,6 +264,10 @@
         openLightbox(home.gallery.map((g) => ({ src: g.src, cap: `${g.cap} · ${home.addr}` })), Number(btn.dataset.thumb), btn);
       });
     });
+    const watchBtn = panel.querySelector("[data-watch]");
+    if (watchBtn && home.video) {
+      watchBtn.addEventListener("click", () => openVideobox(home, watchBtn));
+    }
   };
 
   HOMES.forEach((home, i) => {

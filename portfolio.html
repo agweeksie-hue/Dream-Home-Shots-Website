@@ -443,6 +443,15 @@
   <button type="button" class="pf-lightbox-nav pf-lightbox-next" id="lightboxNext" aria-label="Next photo">›</button>
 </div>
 
+<!-- Video pop-up (featured home videos) -->
+<div class="pf-videobox" id="videobox" hidden role="dialog" aria-modal="true" aria-label="Video player">
+  <button type="button" class="pf-videobox-close" id="videoboxClose" aria-label="Close">×</button>
+  <figure class="pf-videobox-figure">
+    <video id="videoboxVideo" controls playsinline preload="metadata"></video>
+    <figcaption id="videoboxCaption"></figcaption>
+  </figure>
+</div>
+
 <script src="js/main.js"></script>
 <script src="js/portfolio.js"></script>
 </body>
