@@ -558,6 +558,41 @@
   cursor: pointer;
 }
 
+/* ---------- 3D tour pop-up ---------- */
+.pf-tourbox {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  background: rgba(11,19,32,.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+}
+.pf-tourbox[hidden] { display: none; }
+.pf-tourbox-figure { margin: 0; text-align: center; }
+.pf-tourbox-figure iframe {
+  display: block;
+  margin: 0 auto;
+  width: min(1100px, 94vw);
+  height: min(76vh, 720px);
+  border: 0;
+  border-radius: 4px;
+  background: var(--white);
+}
+.pf-tourbox-figure figcaption { color: var(--white); margin-top: 0.75rem; font-size: 0.95rem; }
+.pf-tourbox-figure figcaption a { color: var(--white); text-decoration: underline; }
+.pf-tourbox-close {
+  position: absolute;
+  top: 16px; right: 20px;
+  background: none;
+  border: 0;
+  color: var(--white);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .pf-home { grid-template-columns: 1fr; }

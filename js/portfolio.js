@@ -33,6 +33,7 @@
         "Virtual staging"
       ],
       video: { src: "assets/video/pool-353-premium.mp4", poster: IMG + "pool-353-front.jpg" },
+      tour: "https://www.zillow.com/view-imx/31fa315a-3437-4dcc-94f9-ccbf1af46222?setAttribution=mls&wl=true&initialViewType=pano&utm_source=dashboard",
       proof: "Three shoots for one listing: photos and drone, a Premium Video, then the 3D tour and interactive floor plan."
     },
     {
@@ -224,6 +225,34 @@
     if (e.key === "Escape") closeVideobox();
   });
 
+  /* ---------- 3D tour pop-up ---------- */
+  const tourbox = document.getElementById("tourbox");
+  const tbFrame = document.getElementById("tourboxFrame");
+  const tbCap = document.getElementById("tourboxCaption");
+  const tbOpen = document.getElementById("tourboxOpen");
+  let tbReturnFocus = null;
+  const openTourbox = (home, trigger) => {
+    tbReturnFocus = trigger || null;
+    tbFrame.src = home.tour;
+    tbCap.textContent = `${home.addr}, ${home.town} — 3D tour`;
+    tbOpen.href = home.tour;
+    tourbox.hidden = false;
+    document.body.style.overflow = "hidden";
+    document.getElementById("tourboxClose").focus();
+  };
+  const closeTourbox = () => {
+    tbFrame.removeAttribute("src");
+    tourbox.hidden = true;
+    document.body.style.overflow = "";
+    if (tbReturnFocus) tbReturnFocus.focus();
+  };
+  document.getElementById("tourboxClose").addEventListener("click", closeTourbox);
+  tourbox.addEventListener("click", (e) => { if (e.target === tourbox) closeTourbox(); });
+  document.addEventListener("keydown", (e) => {
+    if (tourbox.hidden) return;
+    if (e.key === "Escape") closeTourbox();
+  });
+
   /* ---------- Featured homes ---------- */
   const switcher = document.getElementById("homeSwitcher");
   const panel = document.getElementById("homePanel");
@@ -255,7 +284,9 @@
             ? `<button type="button" class="btn btn-solid" data-watch>Watch the video</button>`
             : `<a class="btn btn-solid" href="#video">Watch the video</a>`}
           <a class="btn btn-outline" href="#floor-plans">View the floor plan</a>
-          <a class="btn btn-outline" href="#tours">Launch the 3D tour</a>
+          ${home.tour
+            ? `<button type="button" class="btn btn-outline" data-tour>Launch the 3D tour</button>`
+            : `<a class="btn btn-outline" href="#tours">Launch the 3D tour</a>`}
         </div>
         <p class="pf-home-proof">${home.proof}</p>
       </aside>`;
@@ -267,6 +298,10 @@
     const watchBtn = panel.querySelector("[data-watch]");
     if (watchBtn && home.video) {
       watchBtn.addEventListener("click", () => openVideobox(home, watchBtn));
+    }
+    const tourBtn = panel.querySelector("[data-tour]");
+    if (tourBtn && home.tour) {
+      tourBtn.addEventListener("click", () => openTourbox(home, tourBtn));
     }
   };
 
