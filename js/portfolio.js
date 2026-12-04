@@ -33,7 +33,7 @@
       video: { src: "assets/video/pool-353-premium.mp4" },
       tour: "https://www.zillow.com/view-imx/31fa315a-3437-4dcc-94f9-ccbf1af46222?setAttribution=mls&wl=true&initialViewType=pano&utm_source=dashboard",
       tourLabel: "Launch the Zillow tour",
-      proof: "Three shoots for one listing: photos and drone, a Premium Video, then the 3D tour and interactive floor plan."
+      proof: "The full set for one listing: photos, drone, Premium Video, and the Zillow 3D tour with floor plan."
     },
     {
       id: "saco", addr: "342 Main St", town: "Saco, Maine",
