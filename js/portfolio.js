@@ -83,28 +83,28 @@
   /* Real photos from the three featured shoots above (Dec 2026),
      plus one twilight frame from earlier work. */
   const PHOTOS = [
-    { src: IMG + "gal-warren-living.jpg", cat: "interior", catLabel: "Interior", room: "Living Room", town: "Litchfield", pos: "50% 50%" },
-    { src: IMG + "gal-pool-kitchen.jpg", cat: "interior", catLabel: "Interior", room: "Kitchen", town: "Biddeford", pos: "50% 50%" },
-    { src: IMG + "gal-pool-bath.jpg", cat: "interior", catLabel: "Interior", room: "Primary Bath", town: "Biddeford", pos: "50% 50%" },
-    { src: IMG + "gal-lognrock-suite.jpg", cat: "interior", catLabel: "Interior", room: "Primary Suite", town: "Eliot", pos: "50% 50%" },
-    { src: IMG + "gal-lognrock-dining.jpg", cat: "interior", catLabel: "Interior", room: "Dining", town: "Eliot", pos: "50% 50%" },
-    { src: IMG + "gal-warren-front.jpg", cat: "exterior", catLabel: "Exterior", room: "Front Exterior", town: "Litchfield", pos: "50% 50%" },
-    { src: IMG + "gal-warren-patio.jpg", cat: "exterior", catLabel: "Exterior", room: "Lakefront Patio", town: "Litchfield", pos: "50% 50%" },
-    { src: IMG + "gal-pool-porch.jpg", cat: "exterior", catLabel: "Exterior", room: "Covered Porch", town: "Biddeford", pos: "50% 50%" },
-    { src: IMG + "gal-pool-aerial.jpg", cat: "drone", catLabel: "Drone", room: "Aerial — Lot & Setting", town: "Biddeford", pos: "50% 50%" },
-    { src: IMG + "gal-warren-lake.jpg", cat: "drone", catLabel: "Drone", room: "Aerial — Lake", town: "Litchfield", pos: "50% 50%" },
-    { src: IMG + "gal-lognrock-aerial.jpg", cat: "drone", catLabel: "Drone", room: "Aerial — Wooded Lot", town: "Eliot", pos: "50% 50%" },
-    { src: IMG + "gal-twilight-aldis-aerial.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight Aerial — Coast", town: "York", pos: "50% 50%" },
-    { src: IMG + "gal-twilight-aldis-deck.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight — Back Deck", town: "York", pos: "50% 50%" },
-    { src: IMG + "gal-twilight-lakeshore.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight — Lakefront", town: "Naples", pos: "50% 50%" },
-    { src: IMG + "gal-twilight-lakeshore-dock.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight — Dock", town: "Naples", pos: "50% 50%" },
-    { src: IMG + "gal-twilight-whitney-front.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight Exterior", town: "Boxford", pos: "50% 50%" },
-    { src: IMG + "gal-twilight-fortbaldwin-firepit.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight — Fire Pit", town: "Phippsburg", pos: "50% 50%" },
-    { src: IMG + "gal-twilight-fortbaldwin-dock.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight — Dock", town: "Phippsburg", pos: "50% 50%" },
-    { src: IMG + "gal-twilight-pinepoint-back.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight Exterior", town: "Winthrop", pos: "50% 50%" },
-    { src: IMG + "gal-twilight-pinepoint-lake.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight — Lakefront", town: "Winthrop", pos: "50% 50%" },
-    { src: IMG + "gal-twilight-york-front.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight Exterior", town: "York", pos: "50% 50%" },
-    { src: IMG + "gal-twilight-oceanblvd-aerial.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight Aerial — Coast", town: "Hampton", pos: "50% 50%" }
+    { src: IMG + "gal-warren-living.jpg", cat: "interior", catLabel: "Interior", room: "Living Room", town: "Litchfield", season: "Fall", pos: "50% 50%" },
+    { src: IMG + "gal-pool-kitchen.jpg", cat: "interior", catLabel: "Interior", room: "Kitchen", town: "Biddeford", season: "Summer", pos: "50% 50%" },
+    { src: IMG + "gal-pool-bath.jpg", cat: "interior", catLabel: "Interior", room: "Primary Bath", town: "Biddeford", season: "Summer", pos: "50% 50%" },
+    { src: IMG + "gal-lognrock-suite.jpg", cat: "interior", catLabel: "Interior", room: "Primary Suite", town: "Eliot", season: "Fall", pos: "50% 50%" },
+    { src: IMG + "gal-lognrock-dining.jpg", cat: "interior", catLabel: "Interior", room: "Dining", town: "Eliot", season: "Fall", pos: "50% 50%" },
+    { src: IMG + "gal-warren-front.jpg", cat: "exterior", catLabel: "Exterior", room: "Front Exterior", town: "Litchfield", season: "Fall", pos: "50% 50%" },
+    { src: IMG + "gal-warren-patio.jpg", cat: "exterior", catLabel: "Exterior", room: "Lakefront Patio", town: "Litchfield", season: "Fall", pos: "50% 50%" },
+    { src: IMG + "gal-pool-porch.jpg", cat: "exterior", catLabel: "Exterior", room: "Covered Porch", town: "Biddeford", season: "Summer", pos: "50% 50%" },
+    { src: IMG + "gal-pool-aerial.jpg", cat: "drone", catLabel: "Drone", room: "Aerial — Lot & Setting", town: "Biddeford", season: "Summer", pos: "50% 50%" },
+    { src: IMG + "gal-warren-lake.jpg", cat: "drone", catLabel: "Drone", room: "Aerial — Lake", town: "Litchfield", season: "Fall", pos: "50% 50%" },
+    { src: IMG + "gal-lognrock-aerial.jpg", cat: "drone", catLabel: "Drone", room: "Aerial — Wooded Lot", town: "Eliot", season: "Fall", pos: "50% 50%" },
+    { src: IMG + "gal-twilight-aldis-aerial.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight Aerial — Coast", town: "York", season: "Summer", pos: "50% 50%" },
+    { src: IMG + "gal-twilight-aldis-deck.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight — Back Deck", town: "York", season: "Summer", pos: "50% 50%" },
+    { src: IMG + "gal-twilight-lakeshore.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight — Lakefront", town: "Naples", season: "Summer", pos: "50% 50%" },
+    { src: IMG + "gal-twilight-lakeshore-dock.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight — Dock", town: "Naples", season: "Summer", pos: "50% 50%" },
+    { src: IMG + "gal-twilight-whitney-front.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight Exterior", town: "Boxford", season: "Spring", pos: "50% 50%" },
+    { src: IMG + "gal-twilight-fortbaldwin-firepit.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight — Fire Pit", town: "Phippsburg", season: "Fall", pos: "50% 50%" },
+    { src: IMG + "gal-twilight-fortbaldwin-dock.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight — Dock", town: "Phippsburg", season: "Fall", pos: "50% 50%" },
+    { src: IMG + "gal-twilight-pinepoint-back.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight Exterior", town: "Winthrop", season: "Fall", pos: "50% 50%" },
+    { src: IMG + "gal-twilight-pinepoint-lake.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight — Lakefront", town: "Winthrop", season: "Fall", pos: "50% 50%" },
+    { src: IMG + "gal-twilight-york-front.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight Exterior", town: "York", season: "Summer", pos: "50% 50%" },
+    { src: IMG + "gal-twilight-oceanblvd-aerial.jpg", cat: "twilight", catLabel: "Twilight", room: "Twilight Aerial — Coast", town: "Hampton", season: "Spring", pos: "50% 50%" }
   ];
 
   /* ---------- Video types ---------- */
@@ -362,10 +362,10 @@
     btn.setAttribute("aria-label", `View ${photo.room} photo full-screen`);
     btn.innerHTML = `
       <img src="${photo.src}" alt="${photo.room}" style="object-position:${photo.pos}" loading="lazy">
-      <span class="pf-photo-cap">${photo.town}</span>`;
+      <span class="pf-photo-cap">${photo.town} · ${photo.season}</span>`;
     btn.addEventListener("click", () => {
       const visible = PHOTOS.filter((p) => currentFilter === "all" || p.cat === currentFilter);
-      openLightbox(visible.map((p) => ({ src: p.src, cap: `${p.town} · ${p.catLabel}` })), visible.indexOf(photo), btn);
+      openLightbox(visible.map((p) => ({ src: p.src, cap: `${p.town} · ${p.season} · ${p.catLabel}` })), visible.indexOf(photo), btn);
     });
     gallery.appendChild(btn);
   });
