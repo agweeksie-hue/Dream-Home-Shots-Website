@@ -372,11 +372,11 @@
     btn.dataset.cat = photo.cat;
     btn.setAttribute("aria-label", `View ${photo.room} photo full-screen`);
     btn.innerHTML = `
-      <img src="${photo.src}" alt="${photo.room}" style="object-position:${photo.pos}" loading="lazy">
-      <span class="pf-photo-cap">${photo.town} · ${photo.season}</span>`;
+      <img src="${photo.src}" alt="${photo.room}" style="object-position:${photo.pos}" loading="lazy">${photo.cat === "twilight" ? `
+      <span class="pf-photo-cap">${photo.town} · ${photo.season}</span>` : ""}`;
     btn.addEventListener("click", () => {
       const visible = PHOTOS.filter((p) => currentFilter === "all" || p.cat === currentFilter);
-      openLightbox(visible.map((p) => ({ src: p.src, cap: `${p.town} · ${p.season} · ${p.catLabel}` })), visible.indexOf(photo), btn);
+      openLightbox(visible.map((p) => ({ src: p.src, cap: p.cat === "twilight" ? `${p.town} · ${p.season} · ${p.catLabel}` : p.room })), visible.indexOf(photo), btn);
     });
     gallery.appendChild(btn);
   });
