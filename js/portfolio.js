@@ -368,26 +368,26 @@
   PHOTOS.forEach((photo, i) => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "pf-photo";
+    btn.className = "pf-photo" + (photo.cat === "interior" ? "" : " is-hidden");
     btn.dataset.cat = photo.cat;
     btn.setAttribute("aria-label", `View ${photo.room} photo full-screen`);
     btn.innerHTML = `
       <img src="${photo.src}" alt="${photo.room}" style="object-position:${photo.pos}" loading="lazy">${photo.cat === "twilight" ? `
       <span class="pf-photo-cap">${photo.town} · ${photo.season}</span>` : ""}`;
     btn.addEventListener("click", () => {
-      const visible = PHOTOS.filter((p) => currentFilter === "all" || p.cat === currentFilter);
+      const visible = PHOTOS.filter((p) => p.cat === currentFilter);
       openLightbox(visible.map((p) => ({ src: p.src, cap: p.cat === "twilight" ? `${p.town} · ${p.season} · ${p.catLabel}` : p.room })), visible.indexOf(photo), btn);
     });
     gallery.appendChild(btn);
   });
 
-  let currentFilter = "all";
+  let currentFilter = "interior";
   document.querySelectorAll("#photoFilters .pf-chip").forEach((chip) => {
     chip.addEventListener("click", () => {
       currentFilter = chip.dataset.filter;
       document.querySelectorAll("#photoFilters .pf-chip").forEach((c) => c.classList.toggle("is-active", c === chip));
       gallery.querySelectorAll(".pf-photo").forEach((el) => {
-        el.classList.toggle("is-hidden", currentFilter !== "all" && el.dataset.cat !== currentFilter);
+        el.classList.toggle("is-hidden", el.dataset.cat !== currentFilter);
       });
     });
   });
