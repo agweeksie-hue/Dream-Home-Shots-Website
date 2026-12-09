@@ -888,11 +888,38 @@ section[id] { scroll-margin-top: 5rem; }
 
 .range-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--space-3);
 }
 .range-tile { aspect-ratio: 5 / 4; }
 .range-tile .portfolio-tile-caption { font-size: 0.85rem; letter-spacing: 0.04em; padding: var(--space-3); }
+.home-lanes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.home-lanes a {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: var(--space-2);
+  transition: transform 240ms var(--ease), box-shadow 240ms var(--ease), border-color 240ms var(--ease);
+}
+.home-lanes a:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 18px 40px rgba(11, 19, 32, 0.12);
+}
+.home-lanes strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 0.35rem;
+}
+.home-lanes span { color: var(--ink-soft); font-size: 0.92rem; line-height: 1.45; }
 
 .ph-a { background: linear-gradient(160deg, var(--blue-50) 0%, var(--blue-100) 55%, var(--blue-200) 100%); }
 .ph-b { background: linear-gradient(150deg, var(--gray-50) 0%, var(--gray-100) 55%, var(--gray-200) 100%); }
@@ -915,6 +942,11 @@ section[id] { scroll-margin-top: 5rem; }
 }
 .range-photo-fixer-upper {
   background-image: url("../assets/images/range-fixer-upper.jpg");
+  background-size: cover;
+  background-position: center;
+}
+.range-photo-everyday {
+  background-image: url("../assets/images/gal-mitchell-front.jpg");
   background-size: cover;
   background-position: center;
 }
@@ -1092,6 +1124,7 @@ section[id] { scroll-margin-top: 5rem; }
   .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
   .process-steps { grid-template-columns: 1fr; gap: var(--space-5); }
   .range-grid { grid-template-columns: 1fr; }
+  .home-lanes { grid-template-columns: repeat(2, 1fr); }
   .dual-grid { grid-template-columns: 1fr; gap: var(--space-4); }
 }
 @media (max-width: 640px) {
@@ -1102,6 +1135,7 @@ section[id] { scroll-margin-top: 5rem; }
   }
 }
 @media (max-width: 560px) {
+  .home-lanes { grid-template-columns: 1fr; }
   .portfolio-grid { gap: var(--space-1); }
   .lineup-card { flex-basis: 68vw; }
   .benefit-card { flex-basis: 78vw; }
