@@ -369,10 +369,20 @@ section[id] { scroll-margin-top: 5rem; }
 .reel-name {
   margin-top: var(--space-2);
   text-align: center;
+  line-height: 1.25;
+}
+.reel-name strong {
+  display: block;
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.reel-name small {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--ink-soft);
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--ink-soft);
 }
 .reel-card {
   position: relative;
