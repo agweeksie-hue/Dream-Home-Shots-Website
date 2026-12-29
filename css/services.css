@@ -40,9 +40,13 @@
 .svc-package .btn { width: 100%; margin-top: var(--space-3); }
 .svc-note { margin-top: var(--space-3); color: var(--ink-soft); font-size: 0.95rem; }
 
-.svc-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
-.svc-list a { background: var(--white); border: 1px solid var(--line); border-radius: 4px; padding: 1rem; font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; transition: transform 240ms var(--ease), box-shadow 240ms var(--ease), border-color 240ms var(--ease); }
-.svc-list a:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 18px 40px rgba(11, 19, 32, 0.12); }
+.svc-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.svc-card { background: var(--white); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; transition: transform 240ms var(--ease), box-shadow 240ms var(--ease), border-color 240ms var(--ease); }
+.svc-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 18px 40px rgba(11, 19, 32, 0.12); }
+.svc-card-media { display: block; overflow: hidden; }
+.svc-card-media img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 420ms var(--ease); }
+.svc-card:hover .svc-card-media img { transform: scale(1.035); }
+.svc-card-title { display: block; padding: 0.9rem 1rem; font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; }
 
 .svc-final { padding: var(--space-6) var(--space-3); text-align: center; }
 .svc-direct { margin-top: var(--space-3); color: var(--ink-soft); }
@@ -79,7 +83,8 @@
 @media (max-width: 640px) {
   .svc-section, .svc-final { padding: var(--space-5) var(--space-2); }
   .svc-hero { padding: calc(var(--space-6) + 2rem) var(--space-2) var(--space-4); }
-  .svc-packages, .svc-list { grid-template-columns: 1fr; }
+  .svc-packages { grid-template-columns: 1fr; }
+  .svc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
   .svc-testimonials { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
   .svc-reviews { grid-template-columns: 1fr; }
   .svc-review-stats strong { font-size: 1.7rem; }
