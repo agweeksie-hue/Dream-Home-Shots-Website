@@ -1160,7 +1160,7 @@ section[id] { scroll-margin-top: 5rem; }
 .btn-large { padding: 1.1rem 2.75rem; font-size: 1.1rem; }
 .statement .section-title { margin-bottom: 0; }
 
-.reels .reel-play-indicator { opacity: 1; background: transparent; }
+.reels .reel-play-indicator { opacity: 1; background: transparent; align-items: flex-start; padding-top: var(--space-3); }
 .reels .reel-card.is-playing .reel-play-indicator { opacity: 0; }
 .reel-hear-btn {
   padding: 0.85em 1.4em;
