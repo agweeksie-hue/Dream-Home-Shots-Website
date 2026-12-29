@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/real-estate-photography.html", "destination": "/portfolio.html#photos", "permanent": true },
+    { "source": "/real-estate-photography", "destination": "/portfolio.html#photos", "permanent": true }
+  ]
+}
