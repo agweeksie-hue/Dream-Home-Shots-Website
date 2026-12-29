@@ -1151,4 +1151,5 @@ section[id] { scroll-margin-top: 5rem; }
   .benefit-card { flex-basis: 78vw; }
 }
 
-.why-section .lineup-track { justify-content: safe center; }
+.why-section .lineup-track { justify-content: safe center; padding-left: var(--space-3); scroll-padding-left: var(--space-3); }
+.why-section .benefit-card { flex: 1 1 240px; max-width: 300px; }
