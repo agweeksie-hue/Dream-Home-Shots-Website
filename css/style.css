@@ -1156,3 +1156,5 @@ section[id] { scroll-margin-top: 5rem; }
 
 .range-tile::before { display: none; }
 .why-section { padding-bottom: var(--space-4); }
+
+.btn-large { padding: 1.1rem 2.75rem; font-size: 1.1rem; }
