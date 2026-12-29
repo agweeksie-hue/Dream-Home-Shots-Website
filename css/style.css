@@ -1150,3 +1150,5 @@ section[id] { scroll-margin-top: 5rem; }
   .lineup-card { flex-basis: 68vw; }
   .benefit-card { flex-basis: 78vw; }
 }
+
+.why-section .lineup-track { justify-content: safe center; }
