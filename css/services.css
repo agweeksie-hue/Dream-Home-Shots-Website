@@ -99,3 +99,6 @@
 }
 
 .svc-book-cta { text-align: center; margin-top: var(--space-4); }
+
+.svc-card-media img.svc-card-img--contain { object-fit: contain; background: var(--white); }
+.svc-card:hover .svc-card-media img.svc-card-img--contain { transform: none; }
