@@ -102,3 +102,10 @@
 
 .svc-card-media img.svc-card-img--contain { object-fit: contain; background: var(--white); }
 .svc-card:hover .svc-card-media img.svc-card-img--contain { transform: none; }
+
+.svc-package-details { margin: 0.75rem 0 1rem; text-align: left; }
+.svc-package-details summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--accent-strong); list-style: none; display: flex; align-items: center; gap: 0.4rem; }
+.svc-package-details summary::-webkit-details-marker { display: none; }
+.svc-package-details summary::after { content: "▾"; transition: transform 160ms var(--ease); }
+.svc-package-details[open] summary::after { transform: rotate(180deg); }
+.svc-package-details ul { margin: 0.6rem 0 0; padding-left: 1.1rem; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.7; }
