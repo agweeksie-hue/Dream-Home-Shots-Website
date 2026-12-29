@@ -566,7 +566,7 @@ section[id] { scroll-margin-top: 5rem; }
   padding-bottom: var(--space-1);
 }
 .feature-tile--branding p { margin-bottom: var(--space-1); }
-.feature-tile--branding .feature-tile-video { margin-top: var(--space-1); }
+.feature-tile--branding .feature-tile-video { margin-top: var(--space-1); width: auto; max-width: 220px; border-radius: 28px; }
 
 @media (max-width: 860px) {
   .feature-grid-inner { grid-template-columns: 1fr; }
