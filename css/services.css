@@ -97,3 +97,5 @@
   .svc-review-stats strong { font-size: 1.7rem; }
   .svc-actions .btn { width: 100%; }
 }
+
+.svc-book-cta { text-align: center; margin-top: var(--space-4); }
