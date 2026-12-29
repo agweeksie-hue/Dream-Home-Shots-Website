@@ -44,8 +44,8 @@
 .svc-card { background: var(--white); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; transition: transform 240ms var(--ease), box-shadow 240ms var(--ease), border-color 240ms var(--ease); }
 .svc-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 18px 40px rgba(11, 19, 32, 0.12); }
 .svc-card-media { display: block; overflow: hidden; }
-.svc-card-media img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 420ms var(--ease); }
-.svc-card:hover .svc-card-media img { transform: scale(1.035); }
+.svc-card-media img, .svc-card-media video { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 420ms var(--ease); }
+.svc-card:hover .svc-card-media img, .svc-card:hover .svc-card-media video { transform: scale(1.035); }
 .svc-card-title { padding: 0.9rem 1rem 0; font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; }
 .svc-card-actions { display: flex; gap: 0.5rem; padding: 0.75rem 1rem 1rem; margin-top: auto; }
 .svc-why-btn, .svc-book-btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; text-align: center; padding: 0.55rem 0.5rem; border-radius: 4px; font: inherit; font-size: 0.82rem; font-weight: 600; line-height: 1.25; cursor: pointer; transition: background 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease); }
