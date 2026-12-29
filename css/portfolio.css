@@ -40,7 +40,7 @@
 .pf-jumpnav a:hover { background: var(--navy-900); color: var(--white); border-color: var(--navy-900); }
 
 /* ---------- Sections ---------- */
-.pf-section { padding: var(--space-6) var(--space-3); }
+.pf-section { padding: var(--space-5) var(--space-3); }
 .pf-section--alt { background: var(--paper-alt); }
 .pf-inner { max-width: var(--container); margin: 0 auto; }
 .pf-head { max-width: 46rem; margin-bottom: var(--space-4); }
@@ -608,6 +608,6 @@
 @media (max-width: 560px) {
   .pf-gallery { grid-template-columns: 1fr; }
   .pf-home-thumbs { grid-template-columns: repeat(2, 1fr); }
-  .pf-section { padding: var(--space-5) var(--space-2); }
+  .pf-section { padding: var(--space-4) var(--space-2); }
 }
 #testimonials { scroll-margin-top: 5rem; }

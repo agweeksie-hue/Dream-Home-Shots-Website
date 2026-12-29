@@ -357,10 +357,10 @@ section[id] { scroll-margin-top: 5rem; }
 /* ============================================================
    Featured Reels
    ============================================================ */
-.reels { padding: var(--space-6) var(--space-3); }
+.reels { padding: var(--space-5) var(--space-3); }
 .reel-row {
   max-width: var(--container);
-  margin: var(--space-4) auto 0;
+  margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
@@ -672,7 +672,7 @@ section[id] { scroll-margin-top: 5rem; }
 .cta {
   max-width: 44rem;
   margin: 0 auto;
-  padding: var(--space-5) var(--space-3) var(--space-7);
+  padding: var(--space-5) var(--space-3) var(--space-6);
   text-align: center;
   display: grid;
   justify-items: center;
@@ -826,7 +826,7 @@ section[id] { scroll-margin-top: 5rem; }
 .portfolio-filter-tabs a.is-active { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
 
 
-.portfolio-category { padding: var(--space-6) var(--space-3); }
+.portfolio-category { padding: var(--space-5) var(--space-3); }
 .portfolio-category--alt { background: var(--paper-alt); }
 .portfolio-category-inner { max-width: var(--container); margin: 0 auto; }
 .portfolio-category-head {
@@ -1003,7 +1003,7 @@ section[id] { scroll-margin-top: 5rem; }
 /* ============================================================
    Lineup carousel (photography types)
    ============================================================ */
-.lineup-section { padding: var(--space-6) var(--space-3); }
+.lineup-section { padding: var(--space-5) var(--space-3); }
 .lineup-section + .lineup-section { padding-top: var(--space-4); }
 .lineup-head {
   max-width: var(--container);
@@ -1155,7 +1155,6 @@ section[id] { scroll-margin-top: 5rem; }
 .why-section .benefit-card { flex: 1 1 240px; max-width: 300px; }
 
 .range-tile::before { display: none; }
-.why-section { padding-bottom: var(--space-4); }
 
 .btn-large { padding: 1.1rem 2.75rem; font-size: 1.1rem; }
 .statement .section-title { margin-bottom: 0; }

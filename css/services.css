@@ -1,6 +1,6 @@
 /* Services page — first-time agent, proof-first, low-text layout */
 .svc-inner { max-width: var(--container); margin: 0 auto; }
-.svc-section { padding: var(--space-6) var(--space-3); }
+.svc-section { padding: var(--space-5) var(--space-3); }
 .svc-section--alt { background: var(--paper-alt); }
 .svc-head { max-width: 42rem; margin-bottom: var(--space-4); }
 .svc-head .section-title { margin-top: 0.4rem; }
@@ -55,7 +55,7 @@
 .svc-book-btn:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
 .svc-why { padding: 0 1rem 1rem; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.6; }
 
-.svc-final { padding: var(--space-6) var(--space-3); text-align: center; }
+.svc-final { padding: var(--space-5) var(--space-3) var(--space-6); text-align: center; }
 .svc-direct { margin-top: var(--space-3); color: var(--ink-soft); }
 .svc-direct a { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 3px; }
 
@@ -88,7 +88,7 @@
 }
 
 @media (max-width: 640px) {
-  .svc-section, .svc-final { padding: var(--space-5) var(--space-2); }
+  .svc-section, .svc-final { padding: var(--space-4) var(--space-2); }
   .svc-hero { padding: calc(var(--space-6) + 2rem) var(--space-2) var(--space-4); }
   .svc-packages { grid-template-columns: 1fr; }
   .svc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
@@ -102,4 +102,3 @@
 
 .svc-card-media img.svc-card-img--contain { object-fit: contain; background: var(--white); }
 .svc-card:hover .svc-card-media img.svc-card-img--contain { transform: none; }
-#reviews { padding-bottom: var(--space-4); }
