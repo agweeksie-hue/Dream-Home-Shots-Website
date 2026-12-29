@@ -612,3 +612,4 @@
   .pf-home-thumbs { grid-template-columns: repeat(2, 1fr); }
   .pf-section { padding: var(--space-5) var(--space-2); }
 }
+#testimonials { scroll-margin-top: 5rem; }
