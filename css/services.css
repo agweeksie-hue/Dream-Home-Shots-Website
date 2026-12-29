@@ -102,3 +102,4 @@
 
 .svc-card-media img.svc-card-img--contain { object-fit: contain; background: var(--white); }
 .svc-card:hover .svc-card-media img.svc-card-img--contain { transform: none; }
+#reviews { padding-bottom: var(--space-4); }
