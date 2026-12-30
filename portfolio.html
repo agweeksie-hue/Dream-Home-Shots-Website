@@ -68,6 +68,30 @@
 .pv-modal-body{display:flex;flex-direction:column;justify-content:center;overflow:auto;max-height:92vh}
 .pv-modal-body .pv-detail ul{grid-template-columns:1fr}
 }
+/* Minimal Tabs popup */
+.pv-modal{background:rgba(7,12,20,.78);backdrop-filter:blur(8px)}
+.pv-modal-box{background:#fff;color:#0B1320;border:0;border-radius:8px;max-width:920px;box-shadow:0 40px 90px rgba(0,0,0,.45);padding:2rem 2.2rem 2.2rem;display:block;overflow:auto}
+.pv-modal-top{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.pv-modal-head .eyebrow{color:#587AA8;letter-spacing:.3em;text-transform:uppercase;font-size:.68rem}
+.pv-modal-head h3{font-family:inherit;font-size:1.7rem;font-weight:600;color:#0B1320;margin:.25rem 0 .15rem}
+.pv-modal-head .pv-agent{color:#5A6A82;font-style:normal;font-family:inherit;margin:0}
+.pv-tabs{display:flex;gap:.4rem;flex-wrap:wrap}
+.pv-tabs button{border:1px solid #C9D4E4;background:#fff;border-radius:999px;padding:.42rem .95rem;cursor:pointer;font:inherit;font-size:.86rem;color:#2B3A52}
+.pv-tabs button.on{background:#0B1320;color:#fff;border-color:#0B1320}
+.pv-stage{background:#0B1320;border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:320px}
+.pv-stage img,.pv-stage video{max-width:100%;max-height:62vh;width:auto;height:auto;object-fit:contain;display:block}
+.pv-stage iframe{width:100%;height:62vh;border:0}
+.pv-stage img.pv-fp{background:#fff;padding:1rem}
+.pv-thumbs{display:flex;gap:.5rem;margin-top:.7rem;overflow-x:auto;padding-bottom:.2rem}
+.pv-thumbs img{width:104px;height:70px;object-fit:cover;border-radius:4px;cursor:pointer;opacity:.6;flex:0 0 auto}
+.pv-thumbs img.on{opacity:1;outline:2px solid #587AA8}
+.pv-modal-body{padding:1.1rem 0 0}
+.pv-modal-body .pv-proof{color:#2B3A52;margin:0}
+.pv-modal-body .pv-detail ul{list-style:none;padding:0;margin:.9rem 0 0;display:grid;grid-template-columns:1fr 1fr;gap:.4rem 2rem}
+.pv-modal-body .pv-detail li{padding-left:1.1rem;position:relative;color:#2B3A52}
+.pv-modal-body .pv-detail li::before{content:"";position:absolute;left:0;top:.6em;width:.55rem;height:1px;background:#587AA8}
+.pv-modal-close{background:rgba(11,19,32,.08);border:0;color:#0B1320}
+@media(max-width:640px){.pv-modal-box{padding:1.4rem 1.15rem 1.6rem}.pv-modal-body .pv-detail ul{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -123,7 +147,7 @@
 <button class="pv-chip" data-filter="condos">Condos</button>
 </div>
 <div class="pv-grid"><article class="pv-card reveal" data-cat="luxury single-family">
-  <div class="pv-carousel" data-photos="assets/images/pool-353-front-005.jpg,assets/images/pool-353-kitchen.jpg,assets/images/pool-353-bath.jpg,assets/images/pool-353-drone.jpg,assets/images/gal-pool-porch.jpg"><img class="pv-hero" src="assets/images/pool-353-front-005.jpg" alt="353 Pool St" loading="lazy"></div>
+  <div class="pv-carousel" data-video="assets/video/pool-353-premium.mp4" data-photos="assets/images/pool-353-front-005.jpg,assets/images/pool-353-kitchen.jpg,assets/images/pool-353-bath.jpg,assets/images/pool-353-drone.jpg,assets/images/gal-pool-porch.jpg"><img class="pv-hero" src="assets/images/pool-353-front-005.jpg" alt="353 Pool St" loading="lazy"></div>
   <div class="pv-body">
     <p class="eyebrow">Luxury</p>
     <h3>353 Pool St · Biddeford, Maine</h3>
@@ -133,8 +157,7 @@
   </div>
 <div class="pv-detail" hidden><p class="pv-proof">Photos, drone, Premium Video, and Zillow 3D tour — the full set for one listing</p>
       <ul><li>Interior, exterior & drone photos</li><li>Premium Video</li><li>3D Zillow Tour</li><li>Zillow Interactive Floorplan</li></ul>
-      <video class="pv-video" controls preload="none" poster="assets/images/pool-353-front-005.jpg" src="assets/video/pool-353-premium.mp4"></video>
-    </div></article><article class="pv-card reveal" data-cat="waterfront single-family">
+      </div></article><article class="pv-card reveal" data-cat="waterfront single-family">
   <div class="pv-carousel" data-photos="assets/images/warren-front.jpg,assets/images/warren-living.jpg,assets/images/warren-kitchen.jpg,assets/images/warren-drone.jpg,assets/images/gal-warren-lake.jpg,assets/images/gal-warren-patio.jpg"><img class="pv-hero" src="assets/images/warren-front.jpg" alt="47 Warren Ln" loading="lazy"></div>
   <div class="pv-body">
     <p class="eyebrow">Luxury · Waterfront</p>
@@ -503,7 +526,9 @@
 <div class="pv-modal" id="pvModal" role="dialog" aria-modal="true">
   <div class="pv-modal-box">
     <button class="pv-modal-close" aria-label="Close">&times;</button>
-    <div class="pv-carousel" data-photos=""><img class="pv-hero" src="" alt=""><button class="pv-arrow pv-prev" aria-label="Previous photo">&#8249;</button><button class="pv-arrow pv-next" aria-label="Next photo">&#8250;</button><span class="pv-count"></span></div>
+    <div class="pv-modal-top"><div class="pv-modal-head"></div><div class="pv-tabs"></div></div>
+    <div class="pv-stage"></div>
+    <div class="pv-thumbs"></div>
     <div class="pv-modal-body"></div>
   </div>
 </div>
@@ -563,25 +588,40 @@ document.querySelectorAll('.pv-card').forEach(card=>card.hidden=f!=='all'&&!card
 </script>
 <script>
 (function(){
-  var modal=document.getElementById('pvModal'),mcar=modal.querySelector('.pv-carousel'),mimg=mcar.querySelector('img'),mcount=mcar.querySelector('.pv-count'),mbody=modal.querySelector('.pv-modal-body');
-  var photos=[],i=0;
-  function show(n){i=(n+photos.length)%photos.length;mimg.src=photos[i];mcount.textContent=(i+1)+' / '+photos.length;}
-  mcar.querySelector('.pv-prev').addEventListener('click',function(){show(i-1);});
-  mcar.querySelector('.pv-next').addEventListener('click',function(){show(i+1);});
+  var modal=document.getElementById('pvModal'),head=modal.querySelector('.pv-modal-head'),tabs=modal.querySelector('.pv-tabs'),stage=modal.querySelector('.pv-stage'),thumbs=modal.querySelector('.pv-thumbs'),body=modal.querySelector('.pv-modal-body');
+  var photos=[],cur=null;
+  function showPhoto(i){
+    thumbs.querySelectorAll('img').forEach(function(x,j){x.classList.toggle('on',j===i);});
+    stage.innerHTML='<img src="'+photos[i]+'">';
+  }
+  function setTab(k){
+    tabs.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.k===k);});
+    thumbs.style.display=(k==='photos'&&photos.length>1)?'flex':'none';
+    if(k==='photos')showPhoto(0);
+    else if(k==='video')stage.innerHTML='<video controls autoplay muted loop playsinline src="'+cur.dataset.video+'"></video>';
+    else if(k==='tour')stage.innerHTML='<iframe src="'+cur.dataset.tour+'" allowfullscreen></iframe>';
+    else if(k==='fp')stage.innerHTML='<img class="pv-fp" src="'+cur.dataset.fp+'">';
+  }
   document.querySelectorAll('.pv-card .pv-carousel').forEach(function(c){
-    c.addEventListener('click',function(e){
-      if(e.target.closest('.pv-arrow'))return;
+    c.addEventListener('click',function(){
+      cur=c;photos=c.dataset.photos.split(',');
       var card=c.closest('.pv-card');
-      photos=c.dataset.photos.split(',');i=0;
-      mcar.dataset.single=photos.length<2?'1':'';
-      show(0);
-      var eyebrow=card.querySelector('.eyebrow').outerHTML,title=card.querySelector('h3').outerHTML,agent=card.querySelector('.pv-agent').outerHTML;
-      var detail=card.querySelector('.pv-detail').innerHTML;
-      mbody.innerHTML=eyebrow+title+agent+'<div class="pv-detail">'+detail+'</div>';
+      head.innerHTML=card.querySelector('.eyebrow').outerHTML+card.querySelector('h3').outerHTML+card.querySelector('.pv-agent').outerHTML;
+      body.innerHTML='<div class="pv-detail">'+card.querySelector('.pv-detail').innerHTML+'</div>';
+      var defs=[['photos','Photos']];
+      if(c.dataset.video)defs.push(['video','Video']);
+      if(c.dataset.tour)defs.push(['tour','3D Tour']);
+      if(c.dataset.fp)defs.push(['fp','Floor Plan']);
+      tabs.innerHTML=defs.map(function(d){return '<button data-k="'+d[0]+'">'+d[1]+'</button>';}).join('');
+      tabs.style.display=defs.length>1?'flex':'none';
+      tabs.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){setTab(b.dataset.k);});});
+      thumbs.innerHTML=photos.map(function(p){return '<img src="'+p+'" loading="lazy">';}).join('');
+      thumbs.querySelectorAll('img').forEach(function(im,i){im.addEventListener('click',function(){showPhoto(i);});});
+      setTab('photos');
       modal.classList.add('open');document.body.style.overflow='hidden';
     });
   });
-  function close(){modal.classList.remove('open');document.body.style.overflow='';var v=mbody.querySelector('video');if(v)v.pause();}
+  function close(){modal.classList.remove('open');document.body.style.overflow='';stage.innerHTML='';}
   modal.querySelector('.pv-modal-close').addEventListener('click',close);
   modal.addEventListener('click',function(e){if(e.target===modal)close();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
