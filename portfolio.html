@@ -60,6 +60,14 @@
 .pv-modal .pv-arrow{background:transparent;border:1px solid rgba(244,241,234,.45);opacity:1}
 .pv-modal .pv-count{background:transparent;letter-spacing:.18em}
 @media(max-width:640px){.pv-modal-body{padding:1.5rem 1.25rem 1.75rem}.pv-modal-body h3{font-size:1.55rem}.pv-modal-body .pv-detail ul{grid-template-columns:1fr}}
+/* Wide popup */
+@media(min-width:861px){
+.pv-modal-box{display:grid;grid-template-columns:1.55fr 1fr;max-width:1180px;overflow:hidden}
+.pv-modal-box .pv-carousel{height:100%}
+.pv-modal-box .pv-hero{aspect-ratio:auto;height:100%;min-height:560px}
+.pv-modal-body{display:flex;flex-direction:column;justify-content:center;overflow:auto;max-height:92vh}
+.pv-modal-body .pv-detail ul{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
