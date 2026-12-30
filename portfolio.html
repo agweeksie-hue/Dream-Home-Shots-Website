@@ -105,6 +105,27 @@
 .pv-modal-body .pv-detail{display:grid;grid-template-columns:1fr 1.2fr;gap:0 2.5rem;align-items:start}
 .pv-modal-body .pv-detail ul{margin-top:0}
 @media(max-width:760px){.pv-modal-box{overflow:auto}.pv-stage img,.pv-stage video{max-height:46vh}.pv-modal-body .pv-detail{grid-template-columns:1fr}}
+/* Editorial Split popup */
+.pv-modal-box{background:#0B1320;color:#F4F1EA;border:1px solid rgba(244,241,234,.22);border-radius:4px;max-width:1240px;padding:0;display:grid;grid-template-columns:1.55fr 1fr;overflow:hidden}
+.pv-stage{border-radius:0;min-height:0;height:100%}
+.pv-stage img,.pv-stage video{max-height:calc(100vh - 1.5rem)}
+.pv-stage iframe{height:calc(100vh - 1.5rem)}
+.pv-side{padding:2.2rem 2.4rem;display:flex;flex-direction:column;justify-content:center;gap:1.15rem;overflow:auto;max-height:calc(100vh - 1.5rem)}
+.pv-modal-head .eyebrow{color:#9DB4D0}
+.pv-modal-head h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:2rem;color:#fff}
+.pv-modal-head .pv-agent{font-family:Georgia,serif;font-style:italic;color:#C9D4E4}
+.pv-tabs button{background:transparent;color:#E8E2D4;border-color:rgba(244,241,234,.4)}
+.pv-tabs button.on{background:#F4F1EA;color:#0B1320;border-color:#F4F1EA}
+.pv-thumbs{margin-top:0;flex-wrap:wrap;overflow:visible}
+.pv-thumbs img{width:76px;height:52px}
+.pv-modal-body{padding:0}
+.pv-modal-body .pv-detail{display:block}
+.pv-modal-body .pv-proof{color:#E8E2D4;border-top:1px solid rgba(244,241,234,.25);padding-top:1rem}
+.pv-modal-body .pv-detail ul{grid-template-columns:1fr;margin-top:1rem}
+.pv-modal-body .pv-detail li{color:#D8DEE8}
+.pv-modal-body .pv-detail li::before{background:#9DB4D0}
+.pv-modal-close{background:transparent;border:1px solid rgba(244,241,234,.4);color:#F4F1EA;z-index:6}
+@media(max-width:820px){.pv-modal-box{grid-template-columns:1fr;overflow:auto}.pv-stage img,.pv-stage video{max-height:44vh}.pv-side{padding:1.4rem 1.25rem 1.7rem;max-height:none}}
 </style>
 </head>
 <body>
@@ -539,10 +560,13 @@
 <div class="pv-modal" id="pvModal" role="dialog" aria-modal="true">
   <div class="pv-modal-box">
     <button class="pv-modal-close" aria-label="Close">&times;</button>
-    <div class="pv-modal-top"><div class="pv-modal-head"></div><div class="pv-tabs"></div></div>
     <div class="pv-stage"></div>
-    <div class="pv-thumbs"></div>
-    <div class="pv-modal-body"></div>
+    <div class="pv-side">
+      <div class="pv-modal-head"></div>
+      <div class="pv-tabs"></div>
+      <div class="pv-thumbs"></div>
+      <div class="pv-modal-body"></div>
+    </div>
   </div>
 </div>
 </main>
