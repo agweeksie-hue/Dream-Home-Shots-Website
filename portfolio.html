@@ -44,6 +44,22 @@
 .pv-modal-body{padding:1.5rem 2rem 2rem}
 .pv-modal-close{position:absolute;top:.6rem;right:.6rem;width:38px;height:38px;border-radius:50%;border:0;background:rgba(11,19,32,.55);color:#fff;font-size:1.3rem;cursor:pointer;z-index:2}
 .pv-detail ul{margin:.75rem 0 0;padding-left:1.1rem}
+/* Luxury popup */
+.pv-modal{background:rgba(7,12,20,.86);backdrop-filter:blur(10px)}
+.pv-modal-box{background:#0B1320;color:#F4F1EA;border:1px solid rgba(244,241,234,.22);border-radius:2px;max-width:1040px;box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.pv-modal-box .pv-hero{aspect-ratio:16/8}
+.pv-modal-body{padding:2.25rem 2.75rem 2.5rem}
+.pv-modal-body .eyebrow{color:#9DB4D0;letter-spacing:.32em;text-transform:uppercase;font-size:.7rem}
+.pv-modal-body h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:2.1rem;letter-spacing:.01em;margin:.35rem 0 .25rem;color:#fff}
+.pv-modal-body .pv-agent{color:#C9D4E4;font-style:italic;font-family:Georgia,serif}
+.pv-modal-body .pv-proof{border-top:1px solid rgba(244,241,234,.22);margin-top:1.4rem;padding-top:1.2rem;color:#E8E2D4;font-size:1.02rem}
+.pv-modal-body .pv-detail ul{list-style:none;padding:0;margin:1rem 0 0;display:grid;grid-template-columns:1fr 1fr;gap:.45rem 2rem}
+.pv-modal-body .pv-detail li{padding-left:1.15rem;position:relative;color:#D8DEE8}
+.pv-modal-body .pv-detail li::before{content:"";position:absolute;left:0;top:.62em;width:.55rem;height:1px;background:#9DB4D0}
+.pv-modal-close{background:transparent;border:1px solid rgba(244,241,234,.4);color:#F4F1EA}
+.pv-modal .pv-arrow{background:transparent;border:1px solid rgba(244,241,234,.45);opacity:1}
+.pv-modal .pv-count{background:transparent;letter-spacing:.18em}
+@media(max-width:640px){.pv-modal-body{padding:1.5rem 1.25rem 1.75rem}.pv-modal-body h3{font-size:1.55rem}.pv-modal-body .pv-detail ul{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
