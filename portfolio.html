@@ -92,6 +92,19 @@
 .pv-modal-body .pv-detail li::before{content:"";position:absolute;left:0;top:.6em;width:.55rem;height:1px;background:#587AA8}
 .pv-modal-close{background:rgba(11,19,32,.08);border:0;color:#0B1320}
 @media(max-width:640px){.pv-modal-box{padding:1.4rem 1.15rem 1.6rem}.pv-modal-body .pv-detail ul{grid-template-columns:1fr}}
+/* Wider, no-scroll popup */
+.pv-modal{padding:.75rem}
+.pv-modal-box{max-width:1240px;max-height:calc(100vh - 1.5rem);overflow:hidden;padding:1.4rem 1.8rem 1.5rem;display:flex;flex-direction:column}
+.pv-modal-top{margin-bottom:.8rem}
+.pv-stage{flex:1;min-height:0}
+.pv-stage img,.pv-stage video{max-height:calc(100vh - 330px)}
+.pv-stage iframe{height:calc(100vh - 330px)}
+.pv-thumbs{margin-top:.55rem}
+.pv-thumbs img{width:88px;height:58px}
+.pv-modal-body{padding-top:.8rem}
+.pv-modal-body .pv-detail{display:grid;grid-template-columns:1fr 1.2fr;gap:0 2.5rem;align-items:start}
+.pv-modal-body .pv-detail ul{margin-top:0}
+@media(max-width:760px){.pv-modal-box{overflow:auto}.pv-stage img,.pv-stage video{max-height:46vh}.pv-modal-body .pv-detail{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
