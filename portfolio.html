@@ -36,6 +36,14 @@
 .pv-prev{left:.6rem}.pv-next{right:.6rem}
 .pv-count{position:absolute;right:.6rem;bottom:.6rem;background:rgba(11,19,32,.55);color:#fff;font-size:.72rem;padding:.15rem .5rem;border-radius:999px}
 .pv-carousel[data-single="1"] .pv-arrow,.pv-carousel[data-single="1"] .pv-count{display:none}
+.pv-carousel{cursor:pointer}
+.pv-modal{position:fixed;inset:0;background:rgba(11,19,32,.72);display:none;align-items:center;justify-content:center;z-index:200;padding:1rem}
+.pv-modal.open{display:flex}
+.pv-modal-box{background:var(--white);border-radius:6px;max-width:860px;width:100%;max-height:92vh;overflow:auto;position:relative}
+.pv-modal-box .pv-carousel{cursor:default}
+.pv-modal-body{padding:1.5rem 2rem 2rem}
+.pv-modal-close{position:absolute;top:.6rem;right:.6rem;width:38px;height:38px;border-radius:50%;border:0;background:rgba(11,19,32,.55);color:#fff;font-size:1.3rem;cursor:pointer;z-index:2}
+.pv-detail ul{margin:.75rem 0 0;padding-left:1.1rem}
 </style>
 </head>
 <body>
@@ -96,114 +104,114 @@
     <p class="eyebrow">Luxury</p>
     <h3>353 Pool St · Biddeford, Maine</h3>
     <p class="pv-agent">Listed by Cady Toussaint</p>
-    <p class="pv-proof">Photos, drone, Premium Video, and Zillow 3D tour — the full set for one listing</p>
-    <details class="svc-package-details"><summary>See the full shoot</summary>
+    
+    
+  </div>
+<div class="pv-detail" hidden><p class="pv-proof">Photos, drone, Premium Video, and Zillow 3D tour — the full set for one listing</p>
       <ul><li>Interior, exterior & drone photos</li><li>Premium Video</li><li>3D Zillow Tour</li><li>Zillow Interactive Floorplan</li></ul>
       <video class="pv-video" controls preload="none" poster="assets/images/pool-353-front-005.jpg" src="assets/video/pool-353-premium.mp4"></video>
-    </details>
-  </div>
-</article><article class="pv-card reveal" data-cat="waterfront single-family">
+    </div></article><article class="pv-card reveal" data-cat="waterfront single-family">
   <div class="pv-carousel" data-photos="assets/images/warren-front.jpg,assets/images/warren-living.jpg,assets/images/warren-kitchen.jpg,assets/images/warren-drone.jpg,assets/images/gal-warren-lake.jpg,assets/images/gal-warren-patio.jpg"><img class="pv-hero" src="assets/images/warren-front.jpg" alt="47 Warren Ln" loading="lazy"><button class="pv-arrow pv-prev" aria-label="Previous photo">&#8249;</button><button class="pv-arrow pv-next" aria-label="Next photo">&#8250;</button><span class="pv-count">1 / 6</span></div>
   <div class="pv-body">
     <p class="eyebrow">Luxury · Waterfront</p>
     <h3>47 Warren Ln · Litchfield, Maine</h3>
     <p class="pv-agent">Listed by Bailey Pate · Maine Real Estate Co</p>
-    <p class="pv-proof">Pending in under three weeks at $849,900</p>
-    <details class="svc-package-details"><summary>See the full shoot</summary>
-      <ul><li>Interior & exterior photos</li><li>Drone photos with lot lines</li><li>Property Highlight Video</li><li>3D virtual tour</li><li>2D floor plan</li></ul>
-    </details>
+    
+    
   </div>
-</article><article class="pv-card reveal" data-cat="single-family">
+<div class="pv-detail" hidden><p class="pv-proof">Pending in under three weeks at $849,900</p>
+      <ul><li>Interior & exterior photos</li><li>Drone photos with lot lines</li><li>Property Highlight Video</li><li>3D virtual tour</li><li>2D floor plan</li></ul>
+    </div></article><article class="pv-card reveal" data-cat="single-family">
   <div class="pv-carousel" data-photos="assets/images/lognrock-front.jpg,assets/images/lognrock-kitchen.jpg,assets/images/lognrock-sunroom.jpg,assets/images/lognrock-drone.jpg,assets/images/gal-lognrock-dining.jpg,assets/images/gal-lognrock-suite.jpg"><img class="pv-hero" src="assets/images/lognrock-front.jpg" alt="33 Log N Rock Rd" loading="lazy"><button class="pv-arrow pv-prev" aria-label="Previous photo">&#8249;</button><button class="pv-arrow pv-next" aria-label="Next photo">&#8250;</button><span class="pv-count">1 / 6</span></div>
   <div class="pv-body">
     <p class="eyebrow">Single Family</p>
     <h3>33 Log N Rock Rd · Eliot, Maine</h3>
     <p class="pv-agent">Listed by Nicole Parmley</p>
-    <p class="pv-proof">1,908 Zillow views and 150 saves in its first 54 days</p>
-    <details class="svc-package-details"><summary>See the full shoot</summary>
-      <ul><li>Interior & exterior photos</li><li>Drone photo set</li><li>Property Highlight Video</li><li>2D floor plan</li></ul>
-    </details>
+    
+    
   </div>
-</article><article class="pv-card reveal" data-cat="luxury single-family">
+<div class="pv-detail" hidden><p class="pv-proof">1,908 Zillow views and 150 saves in its first 54 days</p>
+      <ul><li>Interior & exterior photos</li><li>Drone photo set</li><li>Property Highlight Video</li><li>2D floor plan</li></ul>
+    </div></article><article class="pv-card reveal" data-cat="luxury single-family">
   <div class="pv-carousel" data-photos="assets/images/luxury-533-me135.jpg,assets/images/luxury-533-me135-kitchen.jpg,assets/images/luxury-533-me135-living.jpg,assets/images/luxury-533-me135-bath.jpg,assets/images/luxury-533-me135-deck.jpg,assets/images/luxury-533-me135-aerial.jpg"><img class="pv-hero" src="assets/images/luxury-533-me135.jpg" alt="533 ME-135, Monmouth" loading="lazy"><button class="pv-arrow pv-prev" aria-label="Previous photo">&#8249;</button><button class="pv-arrow pv-next" aria-label="Next photo">&#8250;</button><span class="pv-count">1 / 6</span></div>
   <div class="pv-body">
     <p class="eyebrow">Luxury</p>
     <h3>533 ME-135, Monmouth, Maine</h3>
     <p class="pv-agent">Listed by Nick Maynard</p>
-    <p class="pv-proof">Result line here — views, days to offer, or sold price</p>
-    <details class="svc-package-details"><summary>See the full shoot</summary>
-      <ul><li>Interior &amp; exterior photos</li><li>Drone photos</li><li>Property Highlight Video</li></ul>
-    </details>
+    
+    
   </div>
-</article><article class="pv-card reveal" data-cat="luxury single-family">
+<div class="pv-detail" hidden><p class="pv-proof">Result line here — views, days to offer, or sold price</p>
+      <ul><li>Interior &amp; exterior photos</li><li>Drone photos</li><li>Property Highlight Video</li></ul>
+    </div></article><article class="pv-card reveal" data-cat="luxury single-family">
   <div class="pv-carousel" data-photos="assets/images/luxury-21-lake-shore.jpg,assets/images/luxury-21-lake-shore-kitchen.jpg,assets/images/luxury-21-lake-shore-living.jpg,assets/images/luxury-21-lake-shore-bedroom.jpg,assets/images/luxury-21-lake-shore-patio.jpg,assets/images/luxury-21-lake-shore-aerial.jpg"><img class="pv-hero" src="assets/images/luxury-21-lake-shore.jpg" alt="21 Lake Shore Dr, Naples" loading="lazy"><button class="pv-arrow pv-prev" aria-label="Previous photo">&#8249;</button><button class="pv-arrow pv-next" aria-label="Next photo">&#8250;</button><span class="pv-count">1 / 6</span></div>
   <div class="pv-body">
     <p class="eyebrow">Luxury</p>
     <h3>21 Lake Shore Dr, Naples, Maine</h3>
     <p class="pv-agent">Listed by Kelley Skillin Smith</p>
-    <p class="pv-proof">Result line here — views, days to offer, or sold price</p>
-    <details class="svc-package-details"><summary>See the full shoot</summary>
-      <ul><li>Interior &amp; exterior photos</li><li>Premium Video</li><li>Sunrise photos</li></ul>
-    </details>
+    
+    
   </div>
-</article><article class="pv-card reveal" data-cat="new-construction single-family">
+<div class="pv-detail" hidden><p class="pv-proof">Result line here — views, days to offer, or sold price</p>
+      <ul><li>Interior &amp; exterior photos</li><li>Premium Video</li><li>Sunrise photos</li></ul>
+    </div></article><article class="pv-card reveal" data-cat="new-construction single-family">
   <div class="pv-carousel" data-photos="assets/images/new-construction-12-summit.jpg"><img class="pv-hero" src="assets/images/new-construction-12-summit.jpg" alt="12 Summit Terr" loading="lazy"><button class="pv-arrow pv-prev" aria-label="Previous photo">&#8249;</button><button class="pv-arrow pv-next" aria-label="Next photo">&#8250;</button><span class="pv-count">1 / 1</span></div>
   <div class="pv-body">
     <p class="eyebrow">New Construction</p>
     <h3>12 Summit Terrace, Wells, Maine</h3>
     <p class="pv-agent">Listed by Builder / agent name here</p>
-    <p class="pv-proof">Result line here — views, days to offer, or sold price</p>
-    <details class="svc-package-details"><summary>See the full shoot</summary>
+    
+    
+  </div>
+<div class="pv-detail" hidden><p class="pv-proof">Result line here — views, days to offer, or sold price</p>
       <ul><li>Interior & exterior photos</li><li>Drone photos</li><li>Listing video</li></ul>
       
-    </details>
-  </div>
-</article><article class="pv-card reveal" data-cat="single-family">
+    </div></article><article class="pv-card reveal" data-cat="single-family">
   <div class="pv-carousel" data-photos="assets/images/everyday-88-greenwood.jpg"><img class="pv-hero" src="assets/images/everyday-88-greenwood.jpg" alt="88 Greenwood Ln" loading="lazy"><button class="pv-arrow pv-prev" aria-label="Previous photo">&#8249;</button><button class="pv-arrow pv-next" aria-label="Next photo">&#8250;</button><span class="pv-count">1 / 1</span></div>
   <div class="pv-body">
     <p class="eyebrow">Single Family</p>
     <h3>88 Greenwood Ln, Portland, Maine</h3>
     <p class="pv-agent">Listed by Cady Toussaint</p>
-    <p class="pv-proof">Result line here — views, days to offer, or sold price</p>
-    <details class="svc-package-details"><summary>See the full shoot</summary>
+    
+    
+  </div>
+<div class="pv-detail" hidden><p class="pv-proof">Result line here — views, days to offer, or sold price</p>
       <ul><li>Interior & exterior photos</li><li>Drone photos</li><li>2D floor plan</li></ul>
       
-    </details>
-  </div>
-</article><article class="pv-card reveal" data-cat="coastal single-family">
+    </div></article><article class="pv-card reveal" data-cat="coastal single-family">
   <div class="pv-carousel" data-photos="assets/images/gal-aldis-front.jpg"><img class="pv-hero" src="assets/images/gal-aldis-front.jpg" alt="Coastal example" loading="lazy"><button class="pv-arrow pv-prev" aria-label="Previous photo">&#8249;</button><button class="pv-arrow pv-next" aria-label="Next photo">&#8250;</button><span class="pv-count">1 / 1</span></div>
   <div class="pv-body">
     <p class="eyebrow">Coastal</p>
     <h3>Address here</h3>
     <p class="pv-agent">Listed by Agent name here</p>
-    <p class="pv-proof">Result line here — views, days to offer, or sold price</p>
-    <details class="svc-package-details"><summary>See the full shoot</summary>
-      <ul><li>Interior &amp; exterior photos</li><li>Drone photos</li></ul>
-    </details>
+    
+    
   </div>
-</article><article class="pv-card reveal" data-cat="land" hidden>
+<div class="pv-detail" hidden><p class="pv-proof">Result line here — views, days to offer, or sold price</p>
+      <ul><li>Interior &amp; exterior photos</li><li>Drone photos</li></ul>
+    </div></article><article class="pv-card reveal" data-cat="land" hidden>
   <div class="pv-carousel" data-photos="assets/images/gal-lognrock-aerial.jpg"><img class="pv-hero" src="assets/images/gal-lognrock-aerial.jpg" alt="Land example" loading="lazy"><button class="pv-arrow pv-prev" aria-label="Previous photo">&#8249;</button><button class="pv-arrow pv-next" aria-label="Next photo">&#8250;</button><span class="pv-count">1 / 1</span></div>
   <div class="pv-body">
     <p class="eyebrow">Land</p>
     <h3>Address here</h3>
     <p class="pv-agent">Listed by Agent name here</p>
-    <p class="pv-proof">Result line here — views, days to offer, or sold price</p>
-    <details class="svc-package-details"><summary>See the full shoot</summary>
-      <ul><li>Interior &amp; exterior photos</li><li>Drone photos</li></ul>
-    </details>
+    
+    
   </div>
-</article><article class="pv-card reveal" data-cat="condos" hidden>
+<div class="pv-detail" hidden><p class="pv-proof">Result line here — views, days to offer, or sold price</p>
+      <ul><li>Interior &amp; exterior photos</li><li>Drone photos</li></ul>
+    </div></article><article class="pv-card reveal" data-cat="condos" hidden>
   <div class="pv-carousel" data-photos="assets/images/gal-mitchell-living.jpg"><img class="pv-hero" src="assets/images/gal-mitchell-living.jpg" alt="Condos example" loading="lazy"><button class="pv-arrow pv-prev" aria-label="Previous photo">&#8249;</button><button class="pv-arrow pv-next" aria-label="Next photo">&#8250;</button><span class="pv-count">1 / 1</span></div>
   <div class="pv-body">
     <p class="eyebrow">Condos</p>
     <h3>Address here</h3>
     <p class="pv-agent">Listed by Agent name here</p>
-    <p class="pv-proof">Result line here — views, days to offer, or sold price</p>
-    <details class="svc-package-details"><summary>See the full shoot</summary>
-      <ul><li>Interior &amp; exterior photos</li><li>Drone photos</li></ul>
-    </details>
+    
+    
   </div>
-</article></div>
+<div class="pv-detail" hidden><p class="pv-proof">Result line here — views, days to offer, or sold price</p>
+      <ul><li>Interior &amp; exterior photos</li><li>Drone photos</li></ul>
+    </div></article></div>
 </div></section>
   <!-- ============ 4 · FLOOR PLANS ============ -->
   <section class="pf-section pf-section--alt" id="floor-plans" aria-labelledby="floor-plans-heading">
@@ -468,6 +476,13 @@
     </p>
   </section>
 
+<div class="pv-modal" id="pvModal" role="dialog" aria-modal="true">
+  <div class="pv-modal-box">
+    <button class="pv-modal-close" aria-label="Close">&times;</button>
+    <div class="pv-carousel" data-photos=""><img class="pv-hero" src="" alt=""><button class="pv-arrow pv-prev" aria-label="Previous photo">&#8249;</button><button class="pv-arrow pv-next" aria-label="Next photo">&#8250;</button><span class="pv-count"></span></div>
+    <div class="pv-modal-body"></div>
+  </div>
+</div>
 </main>
 
 <footer class="site-footer">
@@ -530,6 +545,32 @@ document.querySelectorAll('.pv-carousel').forEach(function(c){
   c.querySelector('.pv-prev').addEventListener('click',function(){show(i-1);});
   c.querySelector('.pv-next').addEventListener('click',function(){show(i+1);});
 });
+</script>
+<script>
+(function(){
+  var modal=document.getElementById('pvModal'),mcar=modal.querySelector('.pv-carousel'),mimg=mcar.querySelector('img'),mcount=mcar.querySelector('.pv-count'),mbody=modal.querySelector('.pv-modal-body');
+  var photos=[],i=0;
+  function show(n){i=(n+photos.length)%photos.length;mimg.src=photos[i];mcount.textContent=(i+1)+' / '+photos.length;}
+  mcar.querySelector('.pv-prev').addEventListener('click',function(){show(i-1);});
+  mcar.querySelector('.pv-next').addEventListener('click',function(){show(i+1);});
+  document.querySelectorAll('.pv-card .pv-carousel').forEach(function(c){
+    c.addEventListener('click',function(e){
+      if(e.target.closest('.pv-arrow'))return;
+      var card=c.closest('.pv-card');
+      photos=c.dataset.photos.split(',');i=0;
+      mcar.dataset.single=photos.length<2?'1':'';
+      show(0);
+      var eyebrow=card.querySelector('.eyebrow').outerHTML,title=card.querySelector('h3').outerHTML,agent=card.querySelector('.pv-agent').outerHTML;
+      var detail=card.querySelector('.pv-detail').innerHTML;
+      mbody.innerHTML=eyebrow+title+agent+'<div class="pv-detail">'+detail+'</div>';
+      modal.classList.add('open');document.body.style.overflow='hidden';
+    });
+  });
+  function close(){modal.classList.remove('open');document.body.style.overflow='';var v=mbody.querySelector('video');if(v)v.pause();}
+  modal.querySelector('.pv-modal-close').addEventListener('click',close);
+  modal.addEventListener('click',function(e){if(e.target===modal)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
 </script>
 </body>
 </html>
